@@ -29,7 +29,18 @@ function openChat(id){
  $("#conversationPage").classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(x=>x.classList.remove("active"));$(".tabbar").style.display="none";
 }
 function renderMessages(){
- const items=histories[activeId]||[];const intro=items.length?"":'<div class="system-note">当前是零费用本地陪伴模式：回应由预设规则生成，不是真正的云端 AI。聊天记录和记忆保存在这台设备。</div>';$("#messages").innerHTML=intro+items.map(m=>`<div class="bubble ${m.role==="user"?"mine":""}">${escapeHTML(m.text)}</div>`).join("");
+ const items=histories[activeId]||[];
+ const friend=friends.find(x=>x.id===activeId);
+ const intro=items.length?"":'<div class="system-note">这里是你和这位好友的专属聊天空间 ♡</div>';
+ const ownAvatar=userAvatar?'<img src="'+escapeHTML(userAvatar)+'" alt="">':'♡';
+ const friendAvatar=friend&&friend.color==="blue"?"✧":friend&&friend.color==="yellow"?"☼":"♡";
+ $("#messages").innerHTML=intro+items.map((m,i)=>{
+   const mine=m.role==="user";
+   const stamp=m.at?new Date(m.at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}):"";
+   return '<div class="message-row '+(mine?"mine":"theirs")+'">'+
+     '<div class="message-avatar '+(mine?"my-message-avatar":"friend-message-avatar")+'">'+(mine?ownAvatar:friendAvatar)+'</div>'+
+     '<div class="message-content"><div class="bubble '+(mine?"mine":"")+'">'+escapeHTML(m.text)+'</div><time>'+stamp+'</time></div></div>';
+ }).join("");
  $("#messages").scrollTop=$("#messages").scrollHeight;
 }
 function localReply(text,friend){

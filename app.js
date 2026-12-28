@@ -144,6 +144,10 @@ const walletKey="xiaoxin_wallet_v1";
 let moments=load(momentsKey,[]);
 let wallet=load(walletKey,{balance:0,accounts:{},ledger:[]});
 let selectedMomentImage="";
+const avatarKey="xiaoxin_user_avatar_v1";
+let userAvatar=load(avatarKey,"");
+function avatarContent(){return userAvatar?`<img src="${escapeHTML(userAvatar)}" alt="我的头像">`:"♡"}
+function renderMyAvatar(){const el=$("#myAvatar");if(el)el.innerHTML=avatarContent()}
 function saveSocial(){
  try{localStorage.setItem(momentsKey,JSON.stringify(moments));localStorage.setItem(walletKey,JSON.stringify(wallet));return true}
  catch(e){alert("设备存储空间可能不足，请删减图片后再试。");return false}
@@ -166,7 +170,7 @@ function renderMoments(){
  const feed=$("#momentFeed");if(!feed)return;
  const visible=moments.filter(m=>m.visibility!=="private"||m.owner==="me");
  if(!visible.length){feed.innerHTML='<div class="empty-state">这里还很安静，发布第一条动态吧 ♡</div>';return;}
- feed.innerHTML=visible.slice().reverse().map(m=>'<article class="moment-card" data-moment="'+escapeHTML(m.id)+'"><div class="moment-user"><div class="avatar">♡</div><div><b>我的小世界</b><small>'+momentTime(m.at)+'</small></div><span>'+(m.visibility==="private"?"仅自己可见":"好友可见")+'</span></div><p class="moment-content">'+escapeHTML(m.text||"")+'</p>'+(m.image?'<img class="moment-image" src="'+m.image+'" alt="朋友圈图片">':"")+'<div class="moment-actions"><button data-like="'+escapeHTML(m.id)+'">♡ '+(m.likes||0)+' 赞</button><button data-comment="'+escapeHTML(m.id)+'">评论 '+((m.comments||[]).length)+'</button><button data-delete="'+escapeHTML(m.id)+'">删除</button></div>'+((m.comments||[]).length?'<div class="moment-comments">'+m.comments.map(c=>'<p><b>'+escapeHTML(c.name)+':</b> '+escapeHTML(c.text)+'</p>').join("")+'</div>':"")+'</article>').join("");
+ feed.innerHTML=visible.slice().reverse().map(m=>'<article class="moment-card" data-moment="'+escapeHTML(m.id)+'"><div class="moment-user"><div class="avatar">${avatarContent()}</div><div><b>我的小世界</b><small>'+momentTime(m.at)+'</small></div><span>'+(m.visibility==="private"?"仅自己可见":"好友可见")+'</span></div><p class="moment-content">'+escapeHTML(m.text||"")+'</p>'+(m.image?'<img class="moment-image" src="'+m.image+'" alt="朋友圈图片">':"")+'<div class="moment-actions"><button data-like="'+escapeHTML(m.id)+'">♡ '+(m.likes||0)+' 赞</button><button data-comment="'+escapeHTML(m.id)+'">评论 '+((m.comments||[]).length)+'</button><button data-delete="'+escapeHTML(m.id)+'">删除</button></div>'+((m.comments||[]).length?'<div class="moment-comments">'+m.comments.map(c=>'<p><b>'+escapeHTML(c.name)+':</b> '+escapeHTML(c.text)+'</p>').join("")+'</div>':"")+'</article>').join("");
 }
 function renderWallet(){
  if(!$("#walletBalance"))return;
@@ -185,6 +189,28 @@ document.addEventListener("click",e=>{
 });
 document.querySelectorAll('[data-open="wallet"]').forEach(el=>el.addEventListener("click",()=>{showSocialPage("wallet");renderWallet()}));
 document.querySelectorAll("[data-back]").forEach(el=>el.addEventListener("click",()=>backToTab(el.dataset.back)));
+renderMyAvatar();
+const avatarButton=$("#myAvatar"),avatarInput=$("#avatarUpload");
+if(avatarButton&&avatarInput){
+ const chooseAvatar=()=>avatarInput.click();
+ avatarButton.addEventListener("click",chooseAvatar);
+ avatarButton.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();chooseAvatar()}});
+ avatarInput.addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")){alert("请选择图片文件。");return;}
+  if(file.size>8*1024*1024){alert("图片请控制在 8MB 以内。");avatarInput.value="";return;}
+  const reader=new FileReader();
+  reader.onload=()=>{const image=new Image();image.onload=()=>{
+   const canvas=document.createElement("canvas"),size=320;canvas.width=size;canvas.height=size;
+   const scale=Math.max(size/image.width,size/image.height),w=image.width*scale,h=image.height*scale;
+   const ctx=canvas.getContext("2d");ctx.drawImage(image,(size-w)/2,(size-h)/2,w,h);
+   const data=canvas.toDataURL("image/jpeg",0.82);
+   try{localStorage.setItem(avatarKey,data);userAvatar=data;renderMyAvatar();renderMoments();}
+   catch(err){alert("头像保存失败，可能是设备空间不足。");}
+  };image.onerror=()=>alert("这张图片暂时无法读取，请换一张试试。");image.src=reader.result;};
+  reader.readAsDataURL(file);
+ });
+}
 $("#momentImage").addEventListener("change",e=>{
  const file=e.target.files&&e.target.files[0];if(!file)return;
  if(file.size>2*1024*1024){alert("图片请控制在 2MB 以内。");e.target.value="";return;}

@@ -1,4 +1,4 @@
-const CACHE="xiaoxin-v20";
+const CACHE="xiaoxin-v21";
 self.addEventListener("install",event=>{
   event.waitUntil(
     caches.open(CACHE)

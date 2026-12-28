@@ -53,3 +53,6 @@
 
 /* 用户 ID 展示 */
 .settings .user-id-row{display:flex;align-items:center;gap:10px}.settings .user-id-row span{margin-left:auto;float:none;color:#a98b99;font-size:12px;letter-spacing:.3px}.settings .user-id-row button{border:0;border-radius:8px;background:#fff0f5;color:#c66f92;padding:6px 11px;font-size:12px}
+
+/* 用户 ID 放在个人资料名称区域，整块可点击 */
+.profile-info{cursor:pointer;outline:none}.profile-info p{margin:6px 0 3px!important;color:#a98b99;font-size:11px!important}.profile-info p span{color:#bd7896;letter-spacing:.3px}.profile-info>small{font-size:10px;color:#c6a0b1}.profile-info:focus-visible{outline:2px solid #f1b7cd;outline-offset:5px;border-radius:8px}

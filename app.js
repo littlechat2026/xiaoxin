@@ -27,7 +27,7 @@ function openChat(id){
  $("#conversationPage").classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(x=>x.classList.remove("active"));$(".tabbar").style.display="none";
 }
 function renderMessages(){
- const items=histories[activeId]||[];$("#messages").innerHTML=items.map(m=>`<div class="bubble ${m.role==="user"?"mine":""}">${escapeHTML(m.text)}</div>`).join("");
+ const items=histories[activeId]||[];const intro=items.length?"":'<div class="system-note">这是 AI 好友聊天窗口。聊天记录和记忆目前保存在这台设备；真正的 AI 回复服务还需要下一步接入。</div>';$("#messages").innerHTML=intro+items.map(m=>`<div class="bubble ${m.role==="user"?"mine":""}">${escapeHTML(m.text)}</div>`).join("");
  $("#messages").scrollTop=$("#messages").scrollHeight;
 }
 function createFriend(){

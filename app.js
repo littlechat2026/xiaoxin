@@ -136,3 +136,86 @@ $("#memoryBtn").addEventListener("click",()=>{
 $("#addBtn").addEventListener("click",createFriend);
 renderPeople();
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+
+
+// 朋友圈与虚拟钱包：第一版数据保存在当前设备
+const momentsKey="xiaoxin_moments_v1";
+const walletKey="xiaoxin_wallet_v1";
+let moments=load(momentsKey,[]);
+let wallet=load(walletKey,{balance:0,accounts:{},ledger:[]});
+let selectedMomentImage="";
+function saveSocial(){
+ try{localStorage.setItem(momentsKey,JSON.stringify(moments));localStorage.setItem(walletKey,JSON.stringify(wallet));return true}
+ catch(e){alert("设备存储空间可能不足，请删减图片后再试。");return false}
+}
+function showSocialPage(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=$("#"+name+"Page");if(page)page.classList.add("active");
+ $(".tabbar").style.display="none";
+}
+function backToTab(name){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $("#"+name+"Page").classList.add("active");
+ $(".tabbar").style.display="flex";
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name));
+}
+function momentTime(ts){
+ const d=new Date(ts);return d.toLocaleString("zh-CN",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+}
+function renderMoments(){
+ const feed=$("#momentFeed");if(!feed)return;
+ const visible=moments.filter(m=>m.visibility!=="private"||m.owner==="me");
+ if(!visible.length){feed.innerHTML='<div class="empty-state">这里还很安静，发布第一条动态吧 ♡</div>';return;}
+ feed.innerHTML=visible.slice().reverse().map(m=>'<article class="moment-card" data-moment="'+escapeHTML(m.id)+'"><div class="moment-user"><div class="avatar">♡</div><div><b>我的小世界</b><small>'+momentTime(m.at)+'</small></div><span>'+(m.visibility==="private"?"仅自己可见":"好友可见")+'</span></div><p class="moment-content">'+escapeHTML(m.text||"")+'</p>'+(m.image?'<img class="moment-image" src="'+m.image+'" alt="朋友圈图片">':"")+'<div class="moment-actions"><button data-like="'+escapeHTML(m.id)+'">♡ '+(m.likes||0)+' 赞</button><button data-comment="'+escapeHTML(m.id)+'">评论 '+((m.comments||[]).length)+'</button><button data-delete="'+escapeHTML(m.id)+'">删除</button></div>'+((m.comments||[]).length?'<div class="moment-comments">'+m.comments.map(c=>'<p><b>'+escapeHTML(c.name)+':</b> '+escapeHTML(c.text)+'</p>').join("")+'</div>':"")+'</article>').join("");
+}
+function renderWallet(){
+ if(!$("#walletBalance"))return;
+ $("#walletBalance").textContent=(Number(wallet.balance)||0).toFixed(2);
+ const list=$("#ledgerList");
+ if(!wallet.ledger.length){list.innerHTML='<div class="empty-state">还没有账单记录</div>';return;}
+ list.innerHTML=wallet.ledger.slice().reverse().map(t=>'<div class="ledger-item"><div><b>'+escapeHTML(t.title)+'</b><small>'+momentTime(t.at)+'</small></div><strong class="'+(t.amount>=0?"income":"")+'">'+(t.amount>=0?"+":"−")+'¥ '+Math.abs(t.amount).toFixed(2)+'</strong></div>').join("");
+}
+document.querySelectorAll('[data-open="moments"]').forEach(el=>el.addEventListener("click",()=>{showSocialPage("moments");renderMoments()}));
+document.querySelectorAll('[data-open="wallet"]').forEach(el=>el.addEventListener("click",()=>{showSocialPage("wallet");renderWallet()}));
+document.querySelectorAll("[data-back]").forEach(el=>el.addEventListener("click",()=>backToTab(el.dataset.back)));
+$("#momentImage").addEventListener("change",e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(file.size>2*1024*1024){alert("图片请控制在 2MB 以内。");e.target.value="";return;}
+ const reader=new FileReader();reader.onload=()=>{selectedMomentImage=reader.result;$("#imageHint").textContent="已选择图片 ♡"};reader.readAsDataURL(file);
+});
+$("#publishMoment").addEventListener("click",()=>{
+ const text=$("#momentText").value.trim();
+ if(!text&&!selectedMomentImage){alert("先写点内容或添加一张图片吧。");return;}
+ moments.push({id:"m-"+Date.now(),owner:"me",text,image:selectedMomentImage,visibility:$("#momentVisibility").value,likes:0,comments:[],at:Date.now()});
+ if(!saveSocial())return;
+ $("#momentText").value="";$("#momentImage").value="";$("#momentVisibility").value="friends";selectedMomentImage="";$("#imageHint").textContent="最多添加一张图片";renderMoments();
+});
+$("#momentFeed").addEventListener("click",e=>{
+ const like=e.target.closest("[data-like]"),comment=e.target.closest("[data-comment]"),del=e.target.closest("[data-delete]");
+ if(like){const m=moments.find(x=>x.id===like.dataset.like);if(m){m.likes=(m.likes||0)+1;saveSocial();renderMoments()}}
+ if(comment){const m=moments.find(x=>x.id===comment.dataset.comment);if(m){const value=prompt("写下你的评论：");if(value&&value.trim()){m.comments=m.comments||[];m.comments.push({name:"我",text:value.trim().slice(0,300)});saveSocial();renderMoments()}}}
+ if(del&&confirm("确定删除这条动态吗？")){moments=moments.filter(x=>x.id!==del.dataset.delete);saveSocial();renderMoments()}
+});
+$("#topupBtn").addEventListener("click",()=>{
+ const value=prompt("输入新的虚拟余额（数字即可）：",String(wallet.balance));
+ if(value===null)return;const n=Number(value);
+ if(!Number.isFinite(n)||n<0||n>100000000){alert("请输入 0 到 100,000,000 之间的数字。");return;}
+ const delta=Number((n-wallet.balance).toFixed(2));wallet.balance=n;
+ wallet.ledger.push({title:"调整虚拟余额",amount:delta,at:Date.now()});saveSocial();renderWallet();
+});
+$("#transferBtn").addEventListener("click",()=>{
+ if(!friends.length){alert("先添加一位好友吧。");return;}
+ const names=friends.map((f,i)=>(i+1)+". "+f.name).join("\n");
+ const choice=prompt("选择转账好友，输入前面的数字：\n"+names);
+ if(choice===null)return;const friend=friends[Number(choice)-1];
+ if(!friend){alert("没有找到这位好友。");return;}
+ const raw=prompt("转账给 "+friend.name+" 多少虚拟余额？");
+ if(raw===null)return;const amount=Number(raw);
+ if(!Number.isFinite(amount)||amount<=0||amount>1000000){alert("请输入大于 0 且不超过 1,000,000 的金额。");return;}
+ if(amount>wallet.balance){alert("余额不足，先调整虚拟余额吧。");return;}
+ if(!confirm("确认向 "+friend.name+" 转账 ¥"+amount.toFixed(2)+" 吗？"))return;
+ wallet.balance=Number((wallet.balance-amount).toFixed(2));
+ wallet.accounts[friend.id]=Number(((wallet.accounts[friend.id]||0)+amount).toFixed(2));
+ wallet.ledger.push({title:"转给 "+friend.name,amount:-amount,at:Date.now(),friendId:friend.id});
+ saveSocial();renderWallet();alert("虚拟转账成功 ♡");
+});

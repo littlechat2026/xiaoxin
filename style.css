@@ -83,3 +83,12 @@
 #mePage .settings div:not(.settings-title){padding:clamp(17px,2.4vw,22px) 2px;font-size:15px;}
 #mePage .slogan{margin:auto 0 18px;padding-top:36px;}
 @media(min-width:700px){#mePage .profile,#mePage .settings{padding-left:clamp(36px,8vw,110px);padding-right:clamp(36px,8vw,110px);}#mePage .settings{margin-top:20px;}#mePage .settings div:not(.settings-title){font-size:16px;}}
+
+/* 个人资料编辑页 */
+.profile-editor{padding:18px clamp(16px,4vw,34px) 30px;max-width:760px;width:100%;margin:0 auto}
+.profile-editor label{display:block;margin:0 0 17px;color:#765766;font-size:13px;font-weight:600}
+.profile-editor input,.profile-editor textarea{display:block;width:100%;margin-top:8px;padding:12px 13px;border:1px solid #f1dce5;border-radius:11px;background:#fffafd;color:#51434a;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;outline:none}
+.profile-editor input:focus,.profile-editor textarea:focus{border-color:#e99ab8;box-shadow:0 0 0 3px #fceaf1}
+.profile-editor textarea{resize:vertical;line-height:1.6}
+.profile-tip{margin:4px 2px 18px;color:#b18b9c;font-size:11px;line-height:1.7}
+.profile-save{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-size:14px;font-weight:600}

@@ -12,7 +12,7 @@ let histories=load(historyKey,{});
 let memories=load(memoryKey,{});
 let activeId="";
 function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
-function save(){localStorage.setItem(storageKey,JSON.stringify(friends));localStorage.setItem(historyKey,JSON.stringify(histories));localStorage.setItem(memoryKey,JSON.stringify(memories))}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(friends));localStorage.setItem(historyKey,JSON.stringify(histories));localStorage.setItem(memoryKey,JSON.stringify(memories));return true}catch(err){console.warn("小信本地保存失败：",err);return false}}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderPeople(){
  const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.color||""}">${p.kind==="ai"?"✧":"♡"}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
@@ -63,7 +63,7 @@ function sendMessage(e){
  histories[activeId]=histories[activeId]||[];
  histories[activeId].push({role:"user",text:value,at:Date.now()});
  histories[activeId].push({role:"assistant",text:localReply(value,friend),at:Date.now()});
- save();input.value="";renderMessages();renderPeople();input.focus();
+ input.value="";renderMessages();renderPeople();save();input.focus();
 }
 $("#sendForm").addEventListener("submit",sendMessage);
 $("#sendForm button[type='submit']").addEventListener("click",e=>{e.preventDefault();sendMessage(e)});

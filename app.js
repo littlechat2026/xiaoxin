@@ -2,6 +2,8 @@ const $=s=>document.querySelector(s);
 const storageKey="xiaoxin_ai_friends_v1";
 const historyKey="xiaoxin_chat_history_v1";
 const memoryKey="xiaoxin_ai_memories_v1";
+// 部署 AI 中转程序后，把这里替换为 Cloudflare 提供的聊天地址。
+const AI_ENDPOINT="";
 const defaults=[
  {id:"ai-cotton",name:"小棉花",kind:"ai",persona:"温柔陪伴型",color:"",msg:"我会认真听你说话 ♡"},
  {id:"ai-rational",name:"晚风",kind:"ai",persona:"聪明理性型",color:"blue",msg:"陪你一起理清思路"},
@@ -81,17 +83,48 @@ function createFriend(){
 }
 $("#backBtn").addEventListener("click",()=>{$("#conversationPage").classList.remove("active");$(".tabbar").style.display="flex";switchPage("chats")});
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchPage(t.dataset.page)));
-function sendMessage(e){
+async function sendMessage(e){
  if(e)e.preventDefault();
  const input=$("#messageInput"),value=input.value.trim();
  if(!value)return;
  if(!activeId){alert("请先打开一位 AI 好友的聊天窗口 ♡");return;}
  const friend=friends.find(x=>x.id===activeId);
  if(!friend){alert("没有找到这位 AI 好友，请返回重新打开聊天。");return;}
+ const sendButton=$("#sendForm button[type='submit']");
+ if(sendButton.disabled)return;
+ sendButton.disabled=true;
  histories[activeId]=histories[activeId]||[];
  histories[activeId].push({role:"user",text:value,at:Date.now()});
- histories[activeId].push({role:"assistant",text:localReply(value,friend),at:Date.now()});
- input.value="";renderMessages();renderPeople();save();input.focus();
+ const replyItem={role:"assistant",text:"正在认真想怎么回复你…",at:Date.now()};
+ histories[activeId].push(replyItem);
+ input.value="";renderMessages();renderPeople();save();
+ try{
+   if(!AI_ENDPOINT){
+     await new Promise(resolve=>setTimeout(resolve,350));
+     replyItem.text=localReply(value,friend);
+   }else{
+     const conversation=histories[activeId].filter(m=>m!==replyItem).slice(-24).map(m=>({role:m.role,content:m.text}));
+     const response=await fetch(AI_ENDPOINT,{
+       method:"POST",
+       headers:{"Content-Type":"application/json"},
+       body:JSON.stringify({
+         friendName:friend.name,
+         persona:friend.persona,
+         memory:memories[activeId]||"",
+         messages:conversation
+       })
+     });
+     const data=await response.json().catch(()=>({}));
+     if(!response.ok)throw new Error(data.error||"AI 服务暂时不可用");
+     if(!data.reply)throw new Error("AI 暂时没有返回内容");
+     replyItem.text=data.reply;
+   }
+ }catch(error){
+   replyItem.text="刚刚连接 AI 时遇到一点问题："+(error.message||"请稍后再试");
+ }
+ replyItem.at=Date.now();
+ save();renderMessages();renderPeople();
+ sendButton.disabled=false;input.focus();
 }
 $("#sendForm").addEventListener("submit",sendMessage);
 $("#sendForm button[type='submit']").addEventListener("click",e=>{e.preventDefault();sendMessage(e)});

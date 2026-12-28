@@ -2,6 +2,10 @@ const $=s=>document.querySelector(s);
 const storageKey="xiaoxin_ai_friends_v1";
 const historyKey="xiaoxin_chat_history_v1";
 const memoryKey="xiaoxin_ai_memories_v1";
+const userIdKey="xiaoxin_user_id_v1";
+function makeUserId(){return "xx"+Array.from({length:8},()=>Math.floor(Math.random()*16).toString(16)).join("");}
+let userId=load(userIdKey,"");
+if(!userId){userId=makeUserId();try{localStorage.setItem(userIdKey,userId)}catch{}}
 // 部署 AI 中转程序后，把这里替换为 Cloudflare 提供的聊天地址。
 const AI_ENDPOINT="https://xiaoxin-ai-gateway.lyhnb6888.workers.dev/chat";
 const defaults=[
@@ -159,6 +163,7 @@ const avatarKey="xiaoxin_user_avatar_v1";
 let userAvatar=load(avatarKey,"");
 function avatarContent(){return userAvatar?`<img src="${escapeHTML(userAvatar)}" alt="我的头像">`:"♡"}
 function renderMyAvatar(){const el=$("#myAvatar");if(el)el.innerHTML=avatarContent()}
+function renderUserId(){const el=$("#userIdDisplay");if(el)el.textContent=userId;}
 function saveSocial(){
  try{localStorage.setItem(momentsKey,JSON.stringify(moments));localStorage.setItem(walletKey,JSON.stringify(wallet));return true}
  catch(e){alert("设备存储空间可能不足，请删减图片后再试。");return false}
@@ -201,6 +206,15 @@ document.addEventListener("click",e=>{
 document.querySelectorAll('[data-open="wallet"]').forEach(el=>el.addEventListener("click",()=>{showSocialPage("wallet");renderWallet()}));
 document.querySelectorAll("[data-back]").forEach(el=>el.addEventListener("click",()=>backToTab(el.dataset.back)));
 renderMyAvatar();
+renderUserId();
+const editUserIdButton=$("#editUserIdBtn");
+if(editUserIdButton)editUserIdButton.addEventListener("click",()=>{
+ const next=prompt("设置你的小信 ID（4-20 位字母、数字或短横线/下划线）：",userId);
+ if(next===null)return;
+ const value=next.trim();
+ if(!/^[a-zA-Z0-9_-]{4,20}$/.test(value)){alert("ID 需要是 4-20 位，只能使用字母、数字、短横线或下划线。");return;}
+ userId=value;try{localStorage.setItem(userIdKey,userId);renderUserId();alert("用户 ID 已更新 ♡")}catch{alert("保存失败，请检查设备存储空间。")}
+});
 const avatarButton=$("#myAvatar"),avatarInput=$("#avatarUpload");
 if(avatarButton&&avatarInput){
  const chooseAvatar=()=>avatarInput.click();

@@ -4,6 +4,8 @@ const historyKey="xiaoxin_chat_history_v1";
 const memoryKey="xiaoxin_ai_memories_v1";
 const userIdKey="xiaoxin_user_id_v1";
 let userId=load(userIdKey,"");
+// 清除旧版本自动生成的 xx+8位十六进制 ID；用户自定义内容保留。
+if(/^xx[0-9a-f]{8}$/i.test(userId)){userId="";try{localStorage.removeItem(userIdKey)}catch{}}
 // 部署 AI 中转程序后，把这里替换为 Cloudflare 提供的聊天地址。
 const AI_ENDPOINT="https://xiaoxin-ai-gateway.lyhnb6888.workers.dev/chat";
 const defaults=[

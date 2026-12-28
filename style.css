@@ -66,3 +66,20 @@
 .profile-info p{margin:0!important;font-size:12px!important;color:#b58c9f}
 .profile-arrow{font-size:25px;color:#d3a8ba;padding-left:4px}
 .profile-info:focus-visible{outline:2px solid #f1b7cd;outline-offset:5px;border-radius:8px}
+
+
+/* 个人页：手机和平板全宽自适应布局 */
+#mePage{min-height:calc(100dvh - 116px);padding:0 0 max(24px,env(safe-area-inset-bottom));display:none;}
+#mePage.active{display:flex;flex-direction:column;}
+#mePage .profile{width:100%;min-height:142px;padding:clamp(24px,5vw,42px) clamp(20px,5vw,56px);gap:clamp(16px,3vw,26px);}
+#mePage .avatar.big{width:clamp(68px,10vw,88px);height:clamp(68px,10vw,88px);border-radius:24px;overflow:hidden;}
+#mePage .avatar.big img{width:100%;height:100%;object-fit:cover;}
+#mePage .profile-info{flex:1;min-width:0;cursor:pointer;}
+#mePage .profile-info h2{font-size:clamp(19px,2.5vw,24px);overflow-wrap:anywhere;}
+#mePage .profile-info p{font-size:13px;margin-top:8px;}
+#mePage .profile-arrow{font-size:28px;color:#cbb9c1;}
+#mePage .settings{width:100%;margin:14px 0 0;border-radius:0;padding:0 clamp(20px,5vw,56px);background:#fff;}
+#mePage .settings .settings-title{padding:20px 2px 8px;border:0;color:#c184a0;font-size:13px;font-weight:600;}
+#mePage .settings div:not(.settings-title){padding:clamp(17px,2.4vw,22px) 2px;font-size:15px;}
+#mePage .slogan{margin:auto 0 18px;padding-top:36px;}
+@media(min-width:700px){#mePage .profile,#mePage .settings{padding-left:clamp(36px,8vw,110px);padding-right:clamp(36px,8vw,110px);}#mePage .settings{margin-top:20px;}#mePage .settings div:not(.settings-title){font-size:16px;}}

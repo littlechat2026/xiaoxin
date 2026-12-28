@@ -1,8 +1,8 @@
-const CACHE="xiaoxin-v12";
+const CACHE="xiaoxin-v13";
 self.addEventListener("install",event=>{
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache=>cache.addAll(["./","./index.html","./style.css","./app.js","./manifest.json"]))
+      .then(cache=>cache.addAll(["./","./index.html","./style.css","./app.js","./manifest.json","./icon.svg"]))
       .then(()=>self.skipWaiting())
   );
 });

@@ -207,14 +207,15 @@ document.querySelectorAll('[data-open="wallet"]').forEach(el=>el.addEventListene
 document.querySelectorAll("[data-back]").forEach(el=>el.addEventListener("click",()=>backToTab(el.dataset.back)));
 renderMyAvatar();
 renderUserId();
-const editUserIdButton=$("#editUserIdBtn");
-if(editUserIdButton)editUserIdButton.addEventListener("click",()=>{
+const editUserIdButton=$("#profileInfo");
+const editUserId=()=>{
  const next=prompt("设置你的小信 ID（4-20 位字母、数字或短横线/下划线）：",userId);
  if(next===null)return;
  const value=next.trim();
  if(!/^[a-zA-Z0-9_-]{4,20}$/.test(value)){alert("ID 需要是 4-20 位，只能使用字母、数字、短横线或下划线。");return;}
  userId=value;try{localStorage.setItem(userIdKey,userId);renderUserId();alert("用户 ID 已更新 ♡")}catch{alert("保存失败，请检查设备存储空间。")}
-});
+};
+if(editUserIdButton){editUserIdButton.addEventListener("click",editUserId);editUserIdButton.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();editUserId()}})}
 const avatarButton=$("#myAvatar"),avatarInput=$("#avatarUpload");
 if(avatarButton&&avatarInput){
  const chooseAvatar=()=>avatarInput.click();

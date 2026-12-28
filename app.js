@@ -160,10 +160,29 @@ let moments=load(momentsKey,[]);
 let wallet=load(walletKey,{balance:0,accounts:{},ledger:[]});
 let selectedMomentImage="";
 const avatarKey="xiaoxin_user_avatar_v1";
+const profileKey="xiaoxin_profile_v1";
+let profileData=load(profileKey,{bio:"",location:"",birthday:"",interests:""});
 let userAvatar=load(avatarKey,"");
 function avatarContent(){return userAvatar?`<img src="${escapeHTML(userAvatar)}" alt="我的头像">`:"♡"}
 function renderMyAvatar(){const el=$("#myAvatar");if(el)el.innerHTML=avatarContent()}
 function renderUserId(){const el=$("#userIdDisplay");if(el)el.textContent=userId||"设置我的名字";}
+function openProfileEditor(){
+ $("#profileName").value=userId||"";
+ $("#profileBio").value=profileData.bio||"";
+ $("#profileLocation").value=profileData.location||"";
+ $("#profileBirthday").value=profileData.birthday||"";
+ $("#profileInterests").value=profileData.interests||"";
+ showSocialPage("profile");
+}
+document.querySelectorAll('[data-open="profile"]').forEach(el=>el.addEventListener("click",openProfileEditor));
+$("#saveProfile").addEventListener("click",()=>{
+ const name=$("#profileName").value.trim();
+ if(!name){alert("先填写你的名字吧。");return;}
+ userId=name;
+ profileData={bio:$("#profileBio").value.trim(),location:$("#profileLocation").value.trim(),birthday:$("#profileBirthday").value,interests:$("#profileInterests").value.trim()};
+ try{localStorage.setItem(userIdKey,userId);localStorage.setItem(profileKey,JSON.stringify(profileData));renderUserId();alert("个人资料已保存 ♡");backToTab("me");}
+ catch(e){alert("保存失败，可能是设备存储空间不足。");}
+});
 function saveSocial(){
  try{localStorage.setItem(momentsKey,JSON.stringify(moments));localStorage.setItem(walletKey,JSON.stringify(wallet));return true}
  catch(e){alert("设备存储空间可能不足，请删减图片后再试。");return false}

@@ -41,3 +41,12 @@
 .brand-icon-img{width:30px;height:30px;object-fit:contain;border-radius:9px}
 .tab-chat-icon{width:25px;height:25px;object-fit:contain;display:block;opacity:.82}
 .tab.active .tab-chat-icon{opacity:1;filter:drop-shadow(0 2px 3px #e9a1bb55)}
+
+
+/* 底部导航：梦幻星月风，统一线条与尺寸；不改顶部品牌爱心 */
+.tabbar{height:calc(62px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);align-items:center;justify-content:space-around;background:rgba(255,255,255,.97);border-top:1px solid #f5eaf0}
+.tabbar .tab{flex:1;min-width:0;height:100%;gap:3px;justify-content:center;padding:5px 0 4px;color:#bd91a7}
+.tabbar .tab svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabbar .tab small{font-size:11px;line-height:14px;font-weight:500}
+.tabbar .tab.active{color:#ed8fb4}
+.tabbar .tab.active small{font-weight:600}

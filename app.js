@@ -3,7 +3,7 @@ const storageKey="xiaoxin_ai_friends_v1";
 const historyKey="xiaoxin_chat_history_v1";
 const memoryKey="xiaoxin_ai_memories_v1";
 // 部署 AI 中转程序后，把这里替换为 Cloudflare 提供的聊天地址。
-const AI_ENDPOINT="";
+const AI_ENDPOINT="https://xiaoxin-ai-gateway.lyhnb6888.workers.dev/chat";
 const defaults=[
  {id:"ai-cotton",name:"小棉花",kind:"ai",persona:"温柔陪伴型",color:"",msg:"我会认真听你说话 ♡"},
  {id:"ai-rational",name:"晚风",kind:"ai",persona:"聪明理性型",color:"blue",msg:"陪你一起理清思路"},

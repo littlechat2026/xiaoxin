@@ -50,3 +50,6 @@
 .tabbar .tab small{font-size:11px;line-height:14px;font-weight:500}
 .tabbar .tab.active{color:#ed8fb4}
 .tabbar .tab.active small{font-weight:600}
+
+/* 用户 ID 展示 */
+.settings .user-id-row{display:flex;align-items:center;gap:10px}.settings .user-id-row span{margin-left:auto;float:none;color:#a98b99;font-size:12px;letter-spacing:.3px}.settings .user-id-row button{border:0;border-radius:8px;background:#fff0f5;color:#c66f92;padding:6px 11px;font-size:12px}

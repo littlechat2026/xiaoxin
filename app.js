@@ -31,19 +31,47 @@ function renderMessages(){
  $("#messages").scrollTop=$("#messages").scrollHeight;
 }
 function localReply(text,friend){
- const s=text.toLowerCase(),name=friend.name;
+ const raw=text.trim(),s=raw.toLowerCase(),name=friend.name,persona=friend.persona||"温柔陪伴型";
  const memory=(memories[friend.id]||"").trim();
- const gentle=["我在呢。你可以慢慢说，不用急着把事情讲清楚。","听起来这件事对你挺重要的。想先说说最让你在意的部分吗？","我愿意听你讲。我们不用急着找答案，可以先把感受理一理。"];
- let reply;
- if(/难过|伤心|委屈|哭|崩溃|心累|孤单|孤独/.test(s)) reply="先抱抱你。难过的时候不用强迫自己马上好起来。"+gentle[Math.floor(Math.random()*gentle.length)];
- else if(/开心|高兴|成功|太棒|好消息|快乐/.test(s)) reply="听到你这么说我也替你开心！这份开心值得好好记住。愿意多跟我分享一点吗？";
- else if(/焦虑|担心|害怕|紧张|迷茫|压力/.test(s)) reply="我们先不急着解决全部问题。把眼前最让你担心的一件事找出来，事情可能就没那么挤在一起了。";
- else if(/谢谢|感谢/.test(s)) reply="不用客气呀。你愿意把这些告诉我，就已经很珍贵了 ♡";
- else if(/晚安|睡觉|困了/.test(s)) reply="那就先好好休息吧。今天辛苦了，明天再慢慢来。晚安 ♡";
- else if(/早安|早上好/.test(s)) reply="早安呀！希望今天对你温柔一点。今天有什么小计划吗？";
- else if(/怎么办|怎么做|建议|该不该/.test(s)) reply="我可以陪你一起分析，不过先想确认：你现在更需要我听你说说，还是一起想办法？";
- else reply=gentle[Math.floor(Math.random()*gentle.length)];
- if(memory && /你记得|记住|我之前|上次/.test(s)) reply+=" 我保存的关于你的记忆是："+memory.slice(0,180);
+ const pick=list=>list[Math.floor(Math.random()*list.length)];
+ const isGreeting=/^(你好|您好|嗨|哈喽|hello|hi|hey|在吗|在不在|早|晚上好|下午好)[呀啊呢哦！!。.～~]*$/i.test(raw);
+ const isHowAreYou=/^(你好吗|你怎么样|最近怎么样|今天怎么样|过得怎么样)[呀啊呢哦？?！!。.～~]*$/i.test(raw);
+ const isSmallTalk=/^(没事|没什么|不知道|随便聊聊|想聊天|无聊)[呀啊呢哦？?！!。.～~]*$/i.test(raw);
+ let reply="";
+ if(isGreeting){
+   reply=pick(["你好呀！我在呢，今天过得怎么样？","嗨嗨！终于等到你来聊天啦。","你好～今天想聊点什么？也可以什么都不聊，随便说说。"]);
+ }else if(isHowAreYou){
+   reply=pick(["我在这儿陪你聊天呢！你今天状态怎么样？","还不错呀，能和你聊聊天就很好。你呢？"]);
+ }else if(/^(早安|早上好)[呀啊呢哦！!。.～~]*$/i.test(raw)){
+   reply="早安呀！希望你今天有一点小小的开心。睡得还好吗？";
+ }else if(/^(晚安|睡觉了|我去睡了)[呀啊呢哦！!。.～~]*$/i.test(raw)){
+   reply="晚安，好好休息。我们明天再聊，愿你今晚睡个好觉 ♡";
+ }else if(/^(谢谢|感谢你|谢啦)[呀啊呢哦！!。.～~]*$/i.test(raw)){
+   reply="不客气呀～你愿意来找我聊天，我也很开心。";
+ }else if(/^(哈哈+|笑死|hhh+|😂+)[呀啊呢哦！!。.～~]*$/i.test(raw)){
+   reply="哈哈哈，你这么一说我也跟着开心起来了！";
+ }else if(/^(没事|没什么|不知道|随便聊聊|想聊天|无聊)[呀啊呢哦？?！!。.～~]*$/i.test(raw)){
+   reply=pick(["那我们就随便聊聊，不用特意找话题。你今天有没有遇到什么小事？","没关系呀，我陪着你。要不说说你现在在做什么？","那我来抛个轻松的话题：最近有没有什么喜欢的东西？"]);
+ }else if(/难过|伤心|委屈|哭|崩溃|心累|孤单|孤独/.test(s)){
+   reply=pick(["听起来你现在真的不太好受。想跟我说说发生了什么吗？","先抱抱你。你不用急着振作，我愿意听你慢慢讲。","这一定不好受。你希望我先听你倾诉，还是陪你一起想办法？"]);
+ }else if(/开心|高兴|成功|太棒|好消息|快乐/.test(s)){
+   reply="听起来是件让人开心的事！快跟我多讲一点，我想知道发生了什么。";
+ }else if(/焦虑|担心|害怕|紧张|迷茫|压力/.test(s)){
+   reply="感觉你心里有些不安。具体是哪一部分最让你担心？我们可以一件一件理清楚。";
+ }else if(/怎么办|怎么做|建议|该不该/.test(s)){
+   reply="我可以陪你一起分析。先告诉我事情的来龙去脉吧，我不想没弄清楚就随便给你建议。";
+ }else if(/你觉得|你认为|怎么看/.test(s)){
+   reply="我想先了解完整一点再认真回答你。你最在意的是哪一部分？";
+ }else if(raw.endsWith("？")||raw.endsWith("?")){
+   reply="我看到你在问我呢。不过我现在是本地规则版，理解复杂问题的能力有限。你可以再多告诉我一点背景，我会尽量接住你的意思。";
+ }else{
+   const short=raw.length<=12;
+   if(short) reply=pick(["嗯嗯，我在听。然后呢？","我懂你是在说这件事。愿意再多讲一点吗？","接着说呀，我想听听后面发生了什么。"]);
+   else reply=pick(["我先确认一下：你说的是"+raw.slice(0,42)+(raw.length>42?"…":"")+"，对吗？","听到你这么说了。你现在最想让我理解的是哪一点？","我不想随便套一句话敷衍你。你能再讲讲这件事对你意味着什么吗？"]);
+ }
+ if(persona.includes("理性")) reply=reply.replace("先抱抱你。","我先认真听你说。");
+ if(persona.includes("活泼")) reply=reply.replace("我在呢","我在呀").replace("愿意再多讲一点吗？","再跟我讲讲嘛！");
+ if(memory && /你记得|记住|我之前|上次/.test(s)) reply+=" 我这里保存着的记忆是："+memory.slice(0,160);
  return reply;
 }
 function createFriend(){

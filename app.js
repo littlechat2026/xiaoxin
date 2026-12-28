@@ -27,8 +27,24 @@ function openChat(id){
  $("#conversationPage").classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(x=>x.classList.remove("active"));$(".tabbar").style.display="none";
 }
 function renderMessages(){
- const items=histories[activeId]||[];const intro=items.length?"":'<div class="system-note">这是 AI 好友聊天窗口。聊天记录和记忆目前保存在这台设备；真正的 AI 回复服务还需要下一步接入。</div>';$("#messages").innerHTML=intro+items.map(m=>`<div class="bubble ${m.role==="user"?"mine":""}">${escapeHTML(m.text)}</div>`).join("");
+ const items=histories[activeId]||[];const intro=items.length?"":'<div class="system-note">当前是零费用本地陪伴模式：回应由预设规则生成，不是真正的云端 AI。聊天记录和记忆保存在这台设备。</div>';$("#messages").innerHTML=intro+items.map(m=>`<div class="bubble ${m.role==="user"?"mine":""}">${escapeHTML(m.text)}</div>`).join("");
  $("#messages").scrollTop=$("#messages").scrollHeight;
+}
+function localReply(text,friend){
+ const s=text.toLowerCase(),name=friend.name;
+ const memory=(memories[friend.id]||"").trim();
+ const gentle=["我在呢。你可以慢慢说，不用急着把事情讲清楚。","听起来这件事对你挺重要的。想先说说最让你在意的部分吗？","我愿意听你讲。我们不用急着找答案，可以先把感受理一理。"];
+ let reply;
+ if(/难过|伤心|委屈|哭|崩溃|心累|孤单|孤独/.test(s)) reply="先抱抱你。难过的时候不用强迫自己马上好起来。"+gentle[Math.floor(Math.random()*gentle.length)];
+ else if(/开心|高兴|成功|太棒|好消息|快乐/.test(s)) reply="听到你这么说我也替你开心！这份开心值得好好记住。愿意多跟我分享一点吗？";
+ else if(/焦虑|担心|害怕|紧张|迷茫|压力/.test(s)) reply="我们先不急着解决全部问题。把眼前最让你担心的一件事找出来，事情可能就没那么挤在一起了。";
+ else if(/谢谢|感谢/.test(s)) reply="不用客气呀。你愿意把这些告诉我，就已经很珍贵了 ♡";
+ else if(/晚安|睡觉|困了/.test(s)) reply="那就先好好休息吧。今天辛苦了，明天再慢慢来。晚安 ♡";
+ else if(/早安|早上好/.test(s)) reply="早安呀！希望今天对你温柔一点。今天有什么小计划吗？";
+ else if(/怎么办|怎么做|建议|该不该/.test(s)) reply="我可以陪你一起分析，不过先想确认：你现在更需要我听你说说，还是一起想办法？";
+ else reply=gentle[Math.floor(Math.random()*gentle.length)];
+ if(memory && /你记得|记住|我之前|上次/.test(s)) reply+=" 我保存的关于你的记忆是："+memory.slice(0,180);
+ return reply;
 }
 function createFriend(){
  const name=prompt("给 AI 好友起个名字吧：","新朋友");if(!name||!name.trim())return;
@@ -39,7 +55,7 @@ $("#backBtn").addEventListener("click",()=>{$("#conversationPage").classList.rem
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchPage(t.dataset.page)));
 $("#sendForm").addEventListener("submit",e=>{
  e.preventDefault();const input=$("#messageInput"),value=input.value.trim();if(!value||!activeId)return;
- histories[activeId]=histories[activeId]||[];histories[activeId].push({role:"user",text:value,at:Date.now()});save();input.value="";renderMessages();renderPeople();
+ histories[activeId]=histories[activeId]||[];histories[activeId].push({role:"user",text:value,at:Date.now()});const friend=friends.find(x=>x.id===activeId);if(friend)histories[activeId].push({role:"assistant",text:localReply(value,friend),at:Date.now()});save();input.value="";renderMessages();renderPeople();
 });
 $("#memoryBtn").addEventListener("click",()=>{
  const p=friends.find(x=>x.id===activeId);if(!p)return;

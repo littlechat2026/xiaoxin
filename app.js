@@ -53,10 +53,20 @@ function createFriend(){
 }
 $("#backBtn").addEventListener("click",()=>{$("#conversationPage").classList.remove("active");$(".tabbar").style.display="flex";switchPage("chats")});
 document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchPage(t.dataset.page)));
-$("#sendForm").addEventListener("submit",e=>{
- e.preventDefault();const input=$("#messageInput"),value=input.value.trim();if(!value||!activeId)return;
- histories[activeId]=histories[activeId]||[];histories[activeId].push({role:"user",text:value,at:Date.now()});const friend=friends.find(x=>x.id===activeId);if(friend)histories[activeId].push({role:"assistant",text:localReply(value,friend),at:Date.now()});save();input.value="";renderMessages();renderPeople();
-});
+function sendMessage(e){
+ if(e)e.preventDefault();
+ const input=$("#messageInput"),value=input.value.trim();
+ if(!value)return;
+ if(!activeId){alert("请先打开一位 AI 好友的聊天窗口 ♡");return;}
+ const friend=friends.find(x=>x.id===activeId);
+ if(!friend){alert("没有找到这位 AI 好友，请返回重新打开聊天。");return;}
+ histories[activeId]=histories[activeId]||[];
+ histories[activeId].push({role:"user",text:value,at:Date.now()});
+ histories[activeId].push({role:"assistant",text:localReply(value,friend),at:Date.now()});
+ save();input.value="";renderMessages();renderPeople();input.focus();
+}
+$("#sendForm").addEventListener("submit",sendMessage);
+$("#sendForm button[type='submit']").addEventListener("click",e=>{e.preventDefault();sendMessage(e)});
 $("#memoryBtn").addEventListener("click",()=>{
  const p=friends.find(x=>x.id===activeId);if(!p)return;
  const current=memories[activeId]||"";const next=prompt("这里可以写下希望 "+p.name+" 长期记住的内容：",current);

@@ -36,3 +36,8 @@
 .composer button{min-width:58px;border-radius:10px;background:#e98eaf;font-weight:600;font-size:13px}
 .composer button:disabled{opacity:.55}
 .system-note{align-self:center;max-width:86%;margin:2px auto 12px;padding:8px 12px;background:#fff;border:1px solid #f4e8ee;border-radius:12px;color:#b18b9c}
+
+/* 小信统一品牌图标 */
+.brand-icon-img{width:30px;height:30px;object-fit:contain;border-radius:9px}
+.tab-chat-icon{width:25px;height:25px;object-fit:contain;display:block;opacity:.82}
+.tab.active .tab-chat-icon{opacity:1;filter:drop-shadow(0 2px 3px #e9a1bb55)}

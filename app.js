@@ -175,7 +175,8 @@ function renderWallet(){
  if(!wallet.ledger.length){list.innerHTML='<div class="empty-state">还没有账单记录</div>';return;}
  list.innerHTML=wallet.ledger.slice().reverse().map(t=>'<div class="ledger-item"><div><b>'+escapeHTML(t.title)+'</b><small>'+momentTime(t.at)+'</small></div><strong class="'+(t.amount>=0?"income":"")+'">'+(t.amount>=0?"+":"−")+'¥ '+Math.abs(t.amount).toFixed(2)+'</strong></div>').join("");
 }
-document.querySelectorAll('[data-open="moments"]').forEach(el=>el.addEventListener("click",()=>{showSocialPage("moments");renderMoments()}));
+document.querySelectorAll('[data-open="moments"]').forEach(el=>el.addEventListener("click",()=>{$("#momentsPage .subpage-head b").textContent="朋友圈";$("#momentsPage [data-back]").dataset.back="discover";showSocialPage("moments");renderMoments()}));
+document.querySelectorAll('[data-open="ownMoments"]').forEach(el=>el.addEventListener("click",()=>{$("#momentsPage .subpage-head b").textContent="我的朋友圈";$("#momentsPage [data-back]").dataset.back="me";showSocialPage("moments");renderMoments()}));
 document.querySelectorAll('[data-open="wallet"]').forEach(el=>el.addEventListener("click",()=>{showSocialPage("wallet");renderWallet()}));
 document.querySelectorAll("[data-back]").forEach(el=>el.addEventListener("click",()=>backToTab(el.dataset.back)));
 $("#momentImage").addEventListener("change",e=>{

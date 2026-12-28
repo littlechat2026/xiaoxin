@@ -1,4 +1,4 @@
-const CACHE="xiaoxin-v13";
+const CACHE="xiaoxin-v14";
 self.addEventListener("install",event=>{
   event.waitUntil(
     caches.open(CACHE)
@@ -16,9 +16,6 @@ self.addEventListener("activate",event=>{
 self.addEventListener("fetch",event=>{
   const request=event.request;
   const url=new URL(request.url);
-  // Only cache same-origin GET requests. Never pass POST or API requests to Cache.match.
   if(request.method!=="GET" || url.origin!==self.location.origin) return;
-  event.respondWith(
-    caches.match(request).then(cached=>cached || fetch(request))
-  );
+  event.respondWith(caches.match(request).then(cached=>cached || fetch(request)));
 });

@@ -17,7 +17,7 @@ function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(friends));localStorage.setItem(historyKey,JSON.stringify(histories));localStorage.setItem(memoryKey,JSON.stringify(memories));return true}catch(err){console.warn("小信本地保存失败：",err);return false}}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderPeople(){
- const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.color||""}">${p.kind==="ai"?"✧":"♡"}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
+ const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.color||""}">${p.kind==="ai"?"♡":"♡"}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
  $("#chatList").innerHTML=friends.map(row).join("");
  $("#contactList").innerHTML='<div class="section-title">我的 AI 好友</div>'+friends.map(row).join("")+'<button id="createAiInline" class="add-ai">＋ 添加 AI 好友</button>';
  document.querySelectorAll("[data-person]").forEach(el=>el.addEventListener("click",()=>openChat(el.dataset.person)));
@@ -33,7 +33,7 @@ function renderMessages(){
  const friend=friends.find(x=>x.id===activeId);
  const intro=items.length?"":'<div class="system-note">这里是你和这位好友的专属聊天空间 ♡</div>';
  const ownAvatar=userAvatar?'<img src="'+escapeHTML(userAvatar)+'" alt="">':'♡';
- const friendAvatar=friend&&friend.color==="blue"?"✧":friend&&friend.color==="yellow"?"☼":"♡";
+ const friendAvatar=friend&&friend.kind==="ai"?"♡":friend&&friend.color==="blue"?"✧":friend&&friend.color==="yellow"?"☼":"♡";
  $("#messages").innerHTML=intro+items.map((m,i)=>{
    const mine=m.role==="user";
    const stamp=m.at?new Date(m.at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}):"";

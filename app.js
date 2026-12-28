@@ -1,1 +1,51 @@
-const people=[{name:"小棉花",msg:"今天也要开心呀～",time:"刚刚",color:""},{name:"晚风",msg:"晚安，记得早点休息",time:"昨天",color:"blue"},{name:"奶油面包",msg:"下次一起去吃甜品！",time:"周一",color:"yellow"}];let activeName="";const $=s=>document.querySelector(s);function renderPeople(){const html=people.map((p,i)=>`<div class="person" data-person="${i}"><div class="avatar ${p.color}">♡</div><div class="person-main"><b>${p.name}</b><p>${p.msg}</p></div><span class="time">${p.time}</span></div>`).join("");$("#chatList").innerHTML=html;$("#contactList").innerHTML=people.map((p,i)=>`<div class="person" data-person="${i}"><div class="avatar ${p.color}">♡</div><div class="person-main"><b>${p.name}</b><p>点击开始聊天</p></div></div>`).join("");document.querySelectorAll("[data-person]").forEach(el=>el.addEventListener("click",()=>openChat(people[+el.dataset.person].name)));}function switchPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("#"+name+"Page").classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name));}function openChat(name){activeName=name;$("#chatTitle").textContent=name;$("#messages").innerHTML='<div class="bubble">你好呀，很高兴见到你 ♡</div>';$("#conversationPage").classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(p=>p.classList.remove("active"));document.querySelector(".tabbar").style.display="none";}$("#backBtn").addEventListener("click",()=>{ $("#conversationPage").classList.remove("active");document.querySelector(".tabbar").style.display="flex";switchPage("chats");});document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchPage(t.dataset.page)));$("#sendForm").addEventListener("submit",e=>{e.preventDefault();const input=$("#messageInput"),v=input.value.trim();if(!v)return;const b=document.createElement("div");b.className="bubble mine";b.textContent=v;$("#messages").appendChild(b);input.value="";$("#messages").scrollTop=$("#messages").scrollHeight;});$("#addBtn").addEventListener("click",()=>alert("小信正在努力准备更多功能 ♡"));renderPeople();if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const $=s=>document.querySelector(s);
+const storageKey="xiaoxin_ai_friends_v1";
+const historyKey="xiaoxin_chat_history_v1";
+const memoryKey="xiaoxin_ai_memories_v1";
+const defaults=[
+ {id:"ai-cotton",name:"小棉花",kind:"ai",persona:"温柔陪伴型",color:"",msg:"我会认真听你说话 ♡"},
+ {id:"ai-rational",name:"晚风",kind:"ai",persona:"聪明理性型",color:"blue",msg:"陪你一起理清思路"},
+ {id:"ai-cute",name:"奶油面包",kind:"ai",persona:"可爱活泼型",color:"yellow",msg:"今天也要开心呀！"}
+];
+let friends=load(storageKey,defaults);
+let histories=load(historyKey,{});
+let memories=load(memoryKey,{});
+let activeId="";
+function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch{return fallback}}
+function save(){localStorage.setItem(storageKey,JSON.stringify(friends));localStorage.setItem(historyKey,JSON.stringify(histories));localStorage.setItem(memoryKey,JSON.stringify(memories))}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderPeople(){
+ const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.color||""}">${p.kind==="ai"?"✧":"♡"}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
+ $("#chatList").innerHTML=friends.map(row).join("");
+ $("#contactList").innerHTML='<div class="section-title">我的 AI 好友</div>'+friends.map(row).join("")+'<button id="createAiInline" class="add-ai">＋ 添加 AI 好友</button>';
+ document.querySelectorAll("[data-person]").forEach(el=>el.addEventListener("click",()=>openChat(el.dataset.person)));
+ const add=$("#createAiInline");if(add)add.addEventListener("click",createFriend);
+}
+function switchPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("#"+name+"Page").classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name))}
+function openChat(id){
+ const p=friends.find(x=>x.id===id);if(!p)return;activeId=id;$("#chatTitle").textContent=p.name;renderMessages();
+ $("#conversationPage").classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(x=>x.classList.remove("active"));$(".tabbar").style.display="none";
+}
+function renderMessages(){
+ const items=histories[activeId]||[];$("#messages").innerHTML=items.map(m=>`<div class="bubble ${m.role==="user"?"mine":""}">${escapeHTML(m.text)}</div>`).join("");
+ $("#messages").scrollTop=$("#messages").scrollHeight;
+}
+function createFriend(){
+ const name=prompt("给 AI 好友起个名字吧：","新朋友");if(!name||!name.trim())return;
+ const persona=prompt("选择它的交流风格：温柔陪伴型 / 聪明理性型 / 可爱活泼型 / 学习伙伴型","温柔陪伴型")||"温柔陪伴型";
+ const id="ai-"+Date.now();friends.push({id,name:name.trim().slice(0,20),kind:"ai",persona,color:"",msg:"很高兴认识你 ♡"});save();renderPeople();switchPage("contacts");
+}
+$("#backBtn").addEventListener("click",()=>{$("#conversationPage").classList.remove("active");$(".tabbar").style.display="flex";switchPage("chats")});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>switchPage(t.dataset.page)));
+$("#sendForm").addEventListener("submit",e=>{
+ e.preventDefault();const input=$("#messageInput"),value=input.value.trim();if(!value||!activeId)return;
+ histories[activeId]=histories[activeId]||[];histories[activeId].push({role:"user",text:value,at:Date.now()});save();input.value="";renderMessages();renderPeople();
+});
+$("#memoryBtn").addEventListener("click",()=>{
+ const p=friends.find(x=>x.id===activeId);if(!p)return;
+ const current=memories[activeId]||"";const next=prompt("这里可以写下希望 "+p.name+" 长期记住的内容：",current);
+ if(next===null)return;memories[activeId]=next.trim();save();alert("这份记忆已保存在当前设备 ♡");
+});
+$("#addBtn").addEventListener("click",createFriend);
+renderPeople();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));

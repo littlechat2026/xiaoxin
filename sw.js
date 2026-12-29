@@ -1,4 +1,4 @@
-const CACHE="xiaoxin-v33";
+const CACHE="xiaoxin-v34";
 const CORE=["./","./index.html","./style.css?v=restore-20261230-1","./app.js?v=restore-20261230-1","./manifest.json","./icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
@@ -10,7 +10,7 @@ self.addEventListener("fetch",event=>{
   const request=event.request;
   const url=new URL(request.url);
   if(request.method!=="GET"||url.origin!==self.location.origin)return;
-  const refresh=request.mode==="navigate"||/\\.(?:html|js|css)$/.test(url.pathname);
+  const refresh=request.mode==="navigate"||/\.(?:html|js|css)$/.test(url.pathname);
   if(refresh){
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE);

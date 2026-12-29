@@ -111,6 +111,7 @@ async function sendMessage(e){
  histories[activeId]=histories[activeId]||[];
  histories[activeId].push({role:"user",text:value,at:Date.now()});
  const replyItem={role:"assistant",text:"正在认真想怎么回复你…",at:Date.now()};
+ let requestTimeout;
  histories[activeId].push(replyItem);
  input.value="";renderMessages();renderPeople();save();
  try{
@@ -120,7 +121,7 @@ async function sendMessage(e){
    }else{
      const conversation=histories[activeId].filter(m=>m!==replyItem).slice(-24).map(m=>({role:m.role,content:m.text}));
      const controller=new AbortController();
-     const requestTimeout=setTimeout(()=>controller.abort(),60000);
+     requestTimeout=setTimeout(()=>controller.abort(),60000);
      const response=await fetch(AI_ENDPOINT,{
        method:"POST",
        signal:controller.signal,

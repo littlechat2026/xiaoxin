@@ -3,7 +3,233 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#fff4f8"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=5"><link rel="apple-touch-icon" href="icon.svg?v=5"><link rel="stylesheet" href="style.css?v=restore-20261230-3"><title>小信</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" type="image/svg+xml" href="icon.svg?v=5"><link rel="apple-touch-icon" href="icon.svg?v=5"><style>
+:root{--pink:#ee8fb2;--deep:#d96f9a;--pale:#fff4f8;--ink:#4b3d43;--muted:#a99aa1}*{box-sizing:border-box}body{margin:0;background:#fffafd;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.topbar{height:58px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:var(--pale);border-bottom:1px solid #f8e6ee}.brand{display:flex;align-items:center;gap:9px;font-size:19px;font-weight:700}.brand-icon{color:var(--deep);font-size:26px}.round-btn{border:0;border-radius:50%;width:32px;height:32px;background:#ffe5ef;color:var(--deep);font-size:22px}.page{display:none;height:calc(100dvh - 116px);overflow:auto}.page.active{display:block}.search{margin:13px 15px;padding:10px 13px;background:#f7f1f4;border-radius:10px;color:#b29fa8;font-size:14px}.list{padding:0 15px}.person{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #f5edf1}.avatar{width:43px;height:43px;border-radius:14px;background:#ffe5ef;color:#dc83a5;display:grid;place-items:center;font-size:23px;flex:none}.avatar.blue{background:#e9f1ff;color:#86a5d8}.avatar.yellow{background:#fff2d9;color:#d7aa5e}.person-main{flex:1;min-width:0}.person-main b{font-size:15px;font-weight:600}.person-main p{margin:5px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.time{font-size:10px;color:#b9aab1;align-self:flex-start}.section-title{padding:17px 18px 8px;color:#a9959e;font-size:13px}.discover-card{margin:12px 15px;padding:15px;background:white;border-radius:14px;display:flex;align-items:center;gap:13px;box-shadow:0 3px 14px #e9cbd51c}.discover-icon{width:38px;height:38px;border-radius:12px;background:#ffeaf1;color:var(--deep);display:grid;place-items:center;font-size:21px}.discover-card div:nth-child(2){flex:1}.discover-card b{font-size:15px}.discover-card small{display:block;color:var(--muted);margin-top:4px}.discover-card>span{color:#c9b7bf;font-size:22px}.slogan{text-align:center;color:#c59aaa;font-size:12px;margin:35px 0 20px}.profile{display:flex;align-items:center;gap:15px;padding:30px 20px;background:var(--pale)}.avatar.big{width:62px;height:62px;font-size:30px}.profile h2{font-size:18px;margin:0 0 6px}.profile p{font-size:12px;color:var(--muted);margin:0}.settings{margin:14px 16px;background:white;border-radius:14px;padding:0 14px}.settings div{padding:16px 2px;border-bottom:1px solid #f5edf1;font-size:14px}.settings span{float:right;color:#cbb9c1}.tabbar{position:fixed;bottom:0;left:0;right:0;height:58px;padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid #f4e8ed;display:flex;justify-content:space-around}.tab{border:0;background:none;color:#b9aab1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:58px}.tab span{font-size:21px;line-height:22px}.tab small{font-size:10px}.tab.active{color:var(--deep)}.conversation{height:calc(100dvh - 58px);background:#fff7fa}.conversation.active{display:flex;flex-direction:column}.chat-head{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;background:#fff;border-bottom:1px solid #f5e8ee}.chat-head button{border:0;background:none;color:var(--deep);font-size:24px}.chat-head b{font-size:15px}.messages{flex:1;overflow:auto;padding:16px 13px}.bubble{max-width:75%;width:max-content;padding:8px 11px;border-radius:12px;background:#fff;margin:8px 0;font-size:13px;line-height:1.5;box-shadow:0 2px 7px #e8cbd51c}.bubble.mine{margin-left:auto;background:#ffe1ec}.composer{display:flex;gap:8px;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #f3e7ec}.composer input{flex:1;min-width:0;border:0;outline:0;background:#f8f2f5;border-radius:9px;padding:9px 11px;font-size:13px}.composer button{border:0;border-radius:9px;padding:0 13px;background:var(--pink);color:white;font-size:12px}
+.add-ai{display:block;width:calc(100% - 30px);margin:16px 15px;padding:12px;border:1px dashed #e9a6c0;border-radius:12px;background:#fff7fa;color:#d879a2;font-size:14px}.system-note{margin:8px auto 18px;padding:9px 12px;max-width:92%;border-radius:10px;background:#fff0f5;color:#ad8194;text-align:center;font-size:11px;line-height:1.6}
+
+
+/* 朋友圈与虚拟钱包 */
+.subpage-head{height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 15px;background:#fff;border-bottom:1px solid #f5e8ee;position:sticky;top:0;z-index:2}.subpage-head button{border:0;background:none;color:var(--deep);font-size:25px}.subpage-head b{font-size:15px}.moment-compose{margin:13px;padding:14px;background:#fff;border-radius:14px;box-shadow:0 3px 14px #e9cbd51c}.moment-compose textarea{width:100%;min-height:90px;resize:vertical;border:0;outline:0;font:14px inherit;color:var(--ink)}.compose-tools{display:flex;align-items:center;gap:12px;color:var(--deep);font-size:12px;padding:9px 0}.compose-tools label{padding:7px 10px;background:#fff0f5;border-radius:8px}.compose-tools span{color:var(--muted)}.compose-bottom{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #f6edf1;padding-top:10px}.compose-bottom select{border:0;background:#fff5f8;color:#a85f7e;padding:8px;border-radius:8px}.compose-bottom button,.wallet-actions button{border:0;border-radius:9px;background:var(--pink);color:white;padding:9px 17px}.moment-feed{padding:0 13px 20px}.moment-card{background:#fff;border-radius:14px;padding:13px;margin-bottom:12px;box-shadow:0 3px 14px #e9cbd51c}.moment-user{display:flex;align-items:center;gap:9px}.moment-user .avatar{width:37px;height:37px}.moment-user>div:nth-child(2){flex:1}.moment-user b{font-size:13px}.moment-user small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.moment-user>span{font-size:10px;color:#c18aa0}.moment-content{font-size:14px;line-height:1.6;white-space:pre-wrap;margin:12px 0}.moment-image{display:block;max-width:100%;max-height:300px;object-fit:cover;border-radius:10px}.moment-actions{display:flex;gap:18px;border-top:1px solid #f7edf1;margin-top:12px;padding-top:10px}.moment-actions button{border:0;background:none;color:#bd7e99;font-size:12px;padding:3px}.moment-comments{background:#fff6f9;border-radius:8px;padding:6px 9px;margin-top:8px}.moment-comments p{font-size:12px;margin:5px 0}.empty-state{text-align:center;padding:32px 12px;color:#b99eaa;font-size:13px}.wallet-card{margin:18px 15px;padding:22px;border-radius:17px;background:linear-gradient(135deg,#f7bfd2,#e98eaf);color:white;box-shadow:0 7px 18px #e9b4c866}.wallet-card small{font-size:12px;opacity:.9}.wallet-balance{font-size:32px;font-weight:700;margin:13px 0}.wallet-card p{font-size:11px;margin:0;opacity:.9}.wallet-actions{display:flex;gap:10px;padding:0 15px}.wallet-actions button{flex:1}.wallet-actions button+button{background:#fff0f5;color:#bd6f91}.ledger-title{padding:22px 17px 8px;font-weight:600;font-size:14px}.ledger-list{padding:0 16px}.ledger-item{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid #f5edf1}.ledger-item b{font-size:13px}.ledger-item small{display:block;color:var(--muted);font-size:10px;margin-top:5px}.ledger-item strong{font-size:14px;color:#d879a2}.ledger-item strong.income{color:#65a88a}
+
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block}.my-avatar{cursor:pointer;overflow:hidden;outline:none}.my-avatar:focus-visible{box-shadow:0 0 0 3px #f5bfd2}
+
+
+/* 聊天体验优化：更接近熟悉的微信式布局，保留小信的柔和粉色 */
+#chatsPage .search{height:38px;display:flex;align-items:center;gap:9px;margin:12px 14px 8px;background:#f5f1f3;border:1px solid #f1e8ed;border-radius:9px}
+#chatList .person,#contactList .person{min-height:72px;padding:12px 3px;gap:12px;border-bottom:1px solid #f4edf0}
+#chatList .avatar,#contactList .avatar{width:48px;height:48px;border-radius:13px;font-size:22px;box-shadow:0 2px 7px #e8cbd522}
+#chatList .person-main b,#contactList .person-main b{font-size:15px;color:#44383e}
+#chatList .person-main p,#contactList .person-main p{font-size:12px;margin-top:6px;color:#a99aa1}
+#chatList .time,#contactList .time{font-size:10px;color:#bcaeb5;padding-top:2px}
+.conversation{background:#f6f3f5}
+.chat-head{height:52px;flex:none;background:rgba(255,255,255,.96);padding:0 13px}
+.chat-head #backBtn{font-size:29px;padding:0 8px 3px 0}
+.chat-head b{font-size:16px;font-weight:650}
+.chat-head #memoryBtn{font-size:12px;border:1px solid #f4dce6;border-radius:16px;padding:6px 11px;background:#fff7fa}
+.messages{padding:16px 12px 20px;display:flex;flex-direction:column;gap:10px}
+.message-row{display:flex;align-items:flex-start;gap:8px;max-width:88%}
+.message-row.mine{align-self:flex-end;flex-direction:row-reverse}
+.message-avatar{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:11px;background:#ffe5ef;color:#d879a2;font-size:18px;overflow:hidden}
+.message-avatar.my-message-avatar{background:#f8dce8}
+.message-avatar img{width:100%;height:100%;object-fit:cover}
+.message-content{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.message-row.mine .message-content{align-items:flex-end}
+.bubble{max-width:100%;width:fit-content;margin:0;padding:10px 12px;border:1px solid #f4edf0;border-radius:4px 13px 13px 13px;background:#fff;color:#51434a;font-size:14px;line-height:1.55;overflow-wrap:anywhere;box-shadow:0 2px 6px #d9c5ce20}
+.bubble.mine{margin:0;border:1px solid #f8d6e3;border-radius:13px 4px 13px 13px;background:#fce3ec;color:#563d48}
+.message-content time{font-size:9px;color:#b9aab1;margin:4px 3px 0}
+.composer{flex:none;gap:9px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #f0e7eb}
+.composer input{height:39px;background:#f6f2f4;border:1px solid #f0e8ec;border-radius:10px;padding:0 12px;font-size:14px}
+.composer button{min-width:58px;border-radius:10px;background:#e98eaf;font-weight:600;font-size:13px}
+.composer button:disabled{opacity:.55}
+.system-note{align-self:center;max-width:86%;margin:2px auto 12px;padding:8px 12px;background:#fff;border:1px solid #f4e8ee;border-radius:12px;color:#b18b9c}
+
+/* 小信统一品牌图标 */
+.brand-icon-img{width:30px;height:30px;object-fit:contain;border-radius:9px}
+.tab-chat-icon{width:25px;height:25px;object-fit:contain;display:block;opacity:.82}
+.tab.active .tab-chat-icon{opacity:1;filter:drop-shadow(0 2px 3px #e9a1bb55)}
+
+
+/* 底部导航：梦幻星月风，统一线条与尺寸；不改顶部品牌爱心 */
+.tabbar{height:calc(62px + env(safe-area-inset-bottom));padding:0 8px env(safe-area-inset-bottom);align-items:center;justify-content:space-around;background:rgba(255,255,255,.97);border-top:1px solid #f5eaf0}
+.tabbar .tab{flex:1;min-width:0;height:100%;gap:3px;justify-content:center;padding:5px 0 4px;color:#bd91a7}
+.tabbar .tab svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tabbar .tab small{font-size:11px;line-height:14px;font-weight:500}
+.tabbar .tab.active{color:#ed8fb4}
+.tabbar .tab.active small{font-weight:600}
+
+/* 用户 ID 展示 */
+.settings .user-id-row{display:flex;align-items:center;gap:10px}.settings .user-id-row span{margin-left:auto;float:none;color:#a98b99;font-size:12px;letter-spacing:.3px}.settings .user-id-row button{border:0;border-radius:8px;background:#fff0f5;color:#c66f92;padding:6px 11px;font-size:12px}
+
+/* 用户 ID 放在个人资料名称区域，整块可点击 */
+.profile-info{cursor:pointer;outline:none}.profile-info p{margin:6px 0 3px!important;color:#a98b99;font-size:11px!important}.profile-info p span{color:#bd7896;letter-spacing:.3px}.profile-info>small{font-size:10px;color:#c6a0b1}.profile-info:focus-visible{outline:2px solid #f1b7cd;outline-offset:5px;border-radius:8px}
+
+/* 个人页：ID 直接成为个人资料主标题，取代“我的小世界” */
+.profile{position:relative;min-height:124px;padding:25px 20px;gap:16px;background:linear-gradient(135deg,#fff1f6,#fff8fb)}
+.profile .avatar.big{width:68px;height:68px;border-radius:18px;box-shadow:0 4px 12px #e9bfd033}
+.profile-info{flex:1;min-width:0;padding:5px 0;cursor:pointer;outline:none}
+.profile-info h2{margin:0 0 7px;font-size:18px;font-weight:700;color:#654b58;overflow-wrap:anywhere}
+.profile-info h2 span{color:#d879a2;letter-spacing:.35px}
+.profile-info p{margin:0!important;font-size:12px!important;color:#b58c9f}
+.profile-arrow{font-size:25px;color:#d3a8ba;padding-left:4px}
+.profile-info:focus-visible{outline:2px solid #f1b7cd;outline-offset:5px;border-radius:8px}
+
+
+/* 个人页：手机和平板全宽自适应布局 */
+#mePage{min-height:calc(100dvh - 116px);padding:0 0 max(24px,env(safe-area-inset-bottom));display:none;}
+#mePage.active{display:flex;flex-direction:column;}
+#mePage .profile{width:100%;min-height:142px;padding:clamp(24px,5vw,42px) clamp(20px,5vw,56px);gap:clamp(16px,3vw,26px);}
+#mePage .avatar.big{width:clamp(68px,10vw,88px);height:clamp(68px,10vw,88px);border-radius:24px;overflow:hidden;}
+#mePage .avatar.big img{width:100%;height:100%;object-fit:cover;}
+#mePage .profile-info{flex:1;min-width:0;cursor:pointer;}
+#mePage .profile-info h2{font-size:clamp(19px,2.5vw,24px);overflow-wrap:anywhere;}
+#mePage .profile-info p{font-size:13px;margin-top:8px;}
+#mePage .profile-arrow{font-size:28px;color:#cbb9c1;}
+#mePage .settings{width:100%;margin:14px 0 0;border-radius:0;padding:0 clamp(20px,5vw,56px);background:#fff;}
+#mePage .settings .settings-title{padding:20px 2px 8px;border:0;color:#c184a0;font-size:13px;font-weight:600;}
+#mePage .settings div:not(.settings-title){padding:clamp(17px,2.4vw,22px) 2px;font-size:15px;}
+#mePage .slogan{margin:auto 0 18px;padding-top:36px;}
+@media(min-width:700px){#mePage .profile,#mePage .settings{padding-left:clamp(36px,8vw,110px);padding-right:clamp(36px,8vw,110px);}#mePage .settings{margin-top:20px;}#mePage .settings div:not(.settings-title){font-size:16px;}}
+
+/* 个人资料编辑页 */
+.profile-editor{padding:18px clamp(16px,4vw,34px) 30px;max-width:760px;width:100%;margin:0 auto}
+.profile-editor label{display:block;margin:0 0 17px;color:#765766;font-size:13px;font-weight:600}
+.profile-editor input,.profile-editor textarea{display:block;width:100%;margin-top:8px;padding:12px 13px;border:1px solid #f1dce5;border-radius:11px;background:#fffafd;color:#51434a;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;outline:none}
+.profile-editor input:focus,.profile-editor textarea:focus{border-color:#e99ab8;box-shadow:0 0 0 3px #fceaf1}
+.profile-editor textarea{resize:vertical;line-height:1.6}
+.profile-tip{margin:4px 2px 18px;color:#b18b9c;font-size:11px;line-height:1.7}
+.profile-save{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-size:14px;font-weight:600}
+
+
+/* 全站输入控件：统一苹果风格的轻柔粉白外观 */
+:root{color-scheme:light;accent-color:#e98eaf}
+input:not([type="file"]):not([type="hidden"]),
+textarea,
+select{
+  color-scheme:light;
+  -webkit-appearance:none;
+  appearance:none;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;
+  color:var(--ink);
+  background-color:#fffafd;
+  border:1px solid #f0dce5;
+  border-radius:12px;
+  box-shadow:0 1px 2px #e8cbd51a;
+  outline:none;
+  caret-color:#d879a2;
+  transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+input:not([type="file"]):not([type="hidden"]):focus,
+textarea:focus,
+select:focus{
+  border-color:#e99ab8;
+  background-color:#fff;
+  box-shadow:0 0 0 3px #fceaf1;
+}
+input::placeholder,textarea::placeholder{color:#c3aeb8;opacity:1}
+input:disabled,textarea:disabled,select:disabled{background:#f8f3f5;color:#b9aab1;opacity:1}
+input[type="date"]{min-height:44px;padding:10px 12px}
+input[type="checkbox"],input[type="radio"]{-webkit-appearance:auto;appearance:auto;accent-color:#e98eaf}
+select{padding-right:32px}
+button,input,textarea,select{-webkit-tap-highlight-color:transparent}
+
+
+/* 聊天输入栏：轻盈的 iOS 粉白胶囊式设计 */
+#conversationPage .composer{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:11px 14px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(255,250,252,.96);
+  border-top:1px solid #f6e8ee;
+  box-shadow:0 -5px 18px rgba(213,160,181,.07);
+}
+#conversationPage .composer input{
+  flex:1;
+  min-width:0;
+  height:44px;
+  padding:0 17px;
+  border:1px solid #f1dfe7;
+  border-radius:22px;
+  background:#fff;
+  color:#55434c;
+  font-size:15px;
+  box-shadow:inset 0 1px 2px rgba(176,130,151,.05),0 2px 8px rgba(213,160,181,.08);
+}
+#conversationPage .composer input:focus{
+  border-color:#eab2c8;
+  background:#fff;
+  box-shadow:0 0 0 3px rgba(245,215,228,.55),0 2px 8px rgba(213,160,181,.08);
+}
+#conversationPage .composer input::placeholder{color:#bdaab4}
+#conversationPage .composer button{
+  flex:none;
+  min-width:62px;
+  height:42px;
+  padding:0 17px;
+  border:0;
+  border-radius:21px;
+  background:linear-gradient(145deg,#f2b4ca,#e98eaf);
+  color:#fff;
+  font-size:14px;
+  font-weight:600;
+  box-shadow:0 3px 9px rgba(218,133,164,.22);
+}
+#conversationPage .composer button:active{transform:scale(.97)}
+#conversationPage .composer button:disabled{opacity:.48;box-shadow:none}
+
+
+/* 修正“我的名字”专属输入框，确保与其他粉白输入框一致 */
+#profilePage .profile-editor label input#profileName{
+  display:block;
+  width:100%;
+  min-height:46px;
+  margin-top:9px;
+  padding:0 15px;
+  color:#55434c !important;
+  background:#fffafd !important;
+  border:1px solid #f0dce5 !important;
+  border-radius:13px !important;
+  -webkit-appearance:none;
+  appearance:none;
+  box-shadow:0 2px 8px rgba(213,160,181,.08) !important;
+  font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;
+}
+#profilePage .profile-editor label input#profileName:focus{
+  background:#fff !important;
+  border-color:#e99ab8 !important;
+  box-shadow:0 0 0 3px #fceaf1 !important;
+}
+
+
+/* 关于小信：增加留白，并让开发者署名稍向右对齐 */
+#aboutPage{padding-bottom:max(28px,env(safe-area-inset-bottom));}
+#aboutPage .about-card{
+  width:calc(100% - 32px);
+  max-width:560px;
+  margin:clamp(24px,6vh,48px) auto 28px;
+  padding:clamp(28px,6vw,42px) clamp(24px,7vw,42px);
+  border:1px solid #f6e5ec;
+  border-radius:20px;
+  background:linear-gradient(145deg,#fff,#fff7fa);
+  box-shadow:0 8px 24px rgba(213,160,181,.09);
+  text-align:center;
+}
+#aboutPage .about-mark{margin:0 auto 12px;color:#df8eae;font-size:34px;}
+#aboutPage .about-card h2{margin:0 0 12px;color:#654b58;font-size:22px;}
+#aboutPage .about-card p{margin:0;color:#987d8b;font-size:14px;line-height:1.9;}
+#aboutPage .about-credit{
+  margin:24px 0 16px;
+  padding:14px 0 14px 22px;
+  border-top:1px solid #f4e5eb;
+  border-bottom:1px solid #f4e5eb;
+  color:#987d8b;
+  font-size:14px;
+  text-align:left;
+}
+#aboutPage .about-credit strong{margin-left:8px;color:#d879a2;font-size:16px;letter-spacing:.8px;}
+#aboutPage .about-card>small{display:block;padding-left:22px;color:#b49aa7;font-size:11px;line-height:1.9;text-align:left;}
+
+</style><title>小信</title>
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-icon">♡</span><span>小信</span></div><button class="round-btn" id="addBtn" aria-label="添加">＋</button></header>

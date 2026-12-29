@@ -119,8 +119,11 @@ async function sendMessage(e){
      replyItem.text=localReply(value,friend);
    }else{
      const conversation=histories[activeId].filter(m=>m!==replyItem).slice(-24).map(m=>({role:m.role,content:m.text}));
+     const controller=new AbortController();
+     const requestTimeout=setTimeout(()=>controller.abort(),60000);
      const response=await fetch(AI_ENDPOINT,{
        method:"POST",
+       signal:controller.signal,
        headers:{"Content-Type":"application/json"},
        body:JSON.stringify({
          friendName:friend.name,
@@ -142,11 +145,20 @@ async function sendMessage(e){
      }
    }
  }catch(error){
-   replyItem.text="刚刚连接 AI 时遇到一点问题："+(error.message||"请稍后再试");
+   if(error&&error.name==="AbortError"){
+     replyItem.text="这次请求等待超过 60 秒，服务器暂时没有及时回复。你的消息已经保存在本机，可以稍后重试。";
+   }else if(error instanceof TypeError){
+     replyItem.text="手机或 iPad 与 AI 服务器的连接中断了（网络或跨域连接问题），请检查网络后重试。你的消息仍保存在本机。";
+   }else{
+     replyItem.text="刚刚连接 AI 时遇到一点问题："+(error.message||"请稍后再试");
+   }
+ }finally{
+   clearTimeout(requestTimeout);
+   sendButton.disabled=false;
+   input.focus();
  }
  replyItem.at=Date.now();
  save();renderMessages();renderPeople();
- sendButton.disabled=false;input.focus();
 }
 $("#sendForm").addEventListener("submit",sendMessage);
 $("#sendForm button[type='submit']").addEventListener("click",e=>{e.preventDefault();sendMessage(e)});

@@ -133,6 +133,10 @@ async function sendMessage(e){
      if(!response.ok)throw new Error(data.error||"AI 服务暂时不可用");
      if(!data.reply)throw new Error("AI 暂时没有返回内容");
      replyItem.text=data.reply;
+     // AI 在同一次聊天请求中整理长期记忆，不额外增加模型请求。
+     if(typeof data.memory==="string" && data.memory.trim()){
+       memories[activeId]=data.memory.trim().slice(0,1200);
+     }
    }
  }catch(error){
    replyItem.text="刚刚连接 AI 时遇到一点问题："+(error.message||"请稍后再试");

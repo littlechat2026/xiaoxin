@@ -1,5 +1,5 @@
-const CACHE="xiaoxin-v35";
-const CORE=["./","./index.html","./style.css?v=restore-20261230-3","./app.js?v=restore-20261230-3","./manifest.json","./icon.svg"];
+const CACHE="xiaoxin-v36";
+const CORE=["./","./index.html","./app.js?v=restore-20261230-3","./manifest.json","./icon.svg"];
 self.addEventListener("install",event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(CORE)).then(()=>self.skipWaiting()));
 });

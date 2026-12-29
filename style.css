@@ -92,3 +92,36 @@
 .profile-editor textarea{resize:vertical;line-height:1.6}
 .profile-tip{margin:4px 2px 18px;color:#b18b9c;font-size:11px;line-height:1.7}
 .profile-save{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-size:14px;font-weight:600}
+
+
+/* 全站输入控件：统一苹果风格的轻柔粉白外观 */
+:root{color-scheme:light;accent-color:#e98eaf}
+input:not([type="file"]):not([type="hidden"]),
+textarea,
+select{
+  color-scheme:light;
+  -webkit-appearance:none;
+  appearance:none;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;
+  color:var(--ink);
+  background-color:#fffafd;
+  border:1px solid #f0dce5;
+  border-radius:12px;
+  box-shadow:0 1px 2px #e8cbd51a;
+  outline:none;
+  caret-color:#d879a2;
+  transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+}
+input:not([type="file"]):not([type="hidden"]):focus,
+textarea:focus,
+select:focus{
+  border-color:#e99ab8;
+  background-color:#fff;
+  box-shadow:0 0 0 3px #fceaf1;
+}
+input::placeholder,textarea::placeholder{color:#c3aeb8;opacity:1}
+input:disabled,textarea:disabled,select:disabled{background:#f8f3f5;color:#b9aab1;opacity:1}
+input[type="date"]{min-height:44px;padding:10px 12px}
+input[type="checkbox"],input[type="radio"]{-webkit-appearance:auto;appearance:auto;accent-color:#e98eaf}
+select{padding-right:32px}
+button,input,textarea,select{-webkit-tap-highlight-color:transparent}

@@ -179,6 +179,8 @@ function openProfileEditor(){
  showSocialPage("profile");
 }
 document.querySelectorAll('[data-open="profile"]').forEach(el=>el.addEventListener("click",openProfileEditor));
+document.querySelectorAll('[data-open="about"]').forEach(el=>el.addEventListener("click",()=>showSocialPage("about")));
+document.querySelectorAll('#aboutPage [data-back]').forEach(el=>el.addEventListener("click",()=>backToTab("me")));
 $("#saveProfile").addEventListener("click",()=>{
  const name=$("#profileName").value.trim();
  if(!name){alert("先填写你的名字吧。");return;}

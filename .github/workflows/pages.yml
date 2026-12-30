@@ -1,4 +1,5 @@
 # Keep the legacy main branch as the production site; do not deploy preview branches.
+# Re-trigger after the GitHub Actions runner incident was resolved.
 name: Deploy Xiaoxin to GitHub Pages
 
 on:

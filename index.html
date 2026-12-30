@@ -229,12 +229,45 @@ button,input,textarea,select{-webkit-tap-highlight-color:transparent}
 #aboutPage .about-credit strong{margin-left:8px;color:#d879a2;font-size:16px;letter-spacing:.8px;}
 #aboutPage .about-card>small{display:block;padding-left:22px;color:#b49aa7;font-size:11px;line-height:1.9;text-align:left;}
 
+
+/* 私人陪伴首页：专属恋人与角色卡片 */
+.companion-home{height:calc(100dvh - 120px);overflow:auto;padding:0 0 30px;background:linear-gradient(180deg,#fff8fb 0%,#fffafd 48%,#fff 100%)}
+.companion-welcome{padding:27px 20px 22px;background:radial-gradient(ellipse at 85% 5%,#ffe3ee 0,transparent 45%)}
+.welcome-kicker,.home-section-heading small{font-size:9px;letter-spacing:2px;color:#d58ba8;font-weight:700}
+.companion-welcome h1{margin:9px 0 7px;font-size:24px;line-height:1.35;letter-spacing:.2px;color:#684b5a}
+.companion-welcome p{margin:0;color:#b08d9e;font-size:12px;line-height:1.7}
+.featured-wrap,.roster-wrap{padding:0 16px;margin-top:10px}
+.home-section-heading{display:flex;align-items:center;justify-content:space-between;margin:13px 2px}
+.home-section-heading h2{margin:4px 0 0;font-size:17px;color:#624b57}
+.home-section-heading>span{font-size:10px;color:#c38ca4}
+.featured-companion{min-height:142px;padding:18px;border-radius:20px;background:linear-gradient(130deg,#f8d5e2,#fbeaf0 58%,#fff3f7);box-shadow:0 7px 22px #e9c2d333;display:flex;align-items:center;gap:14px;position:relative;overflow:hidden;cursor:pointer}
+.featured-companion:after{content:"♡";position:absolute;right:12px;top:-20px;font-size:105px;color:#fff8;pointer-events:none}
+.featured-avatar{width:66px;height:66px;border-radius:22px;background:#fff9fc;color:#d982a5;display:grid;place-items:center;font-size:31px;flex:none;box-shadow:0 4px 13px #d59bb533;overflow:hidden}
+.featured-avatar img,.character-avatar img{width:100%;height:100%;object-fit:cover}
+.featured-info{min-width:0;position:relative;z-index:1}.featured-info strong{display:block;font-size:18px;color:#684b5a}.featured-info p{margin:6px 0 0;color:#9d7789;font-size:11px;line-height:1.6}.featured-info small{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:20px;background:#fff9;color:#bd7896;font-size:10px}
+.character-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.character-card{min-width:0;padding:13px;border:1px solid #f5e5ec;border-radius:16px;background:#fff;box-shadow:0 3px 12px #e9cbd51a;cursor:pointer}
+.character-card-top{display:flex;align-items:center;gap:9px}
+.character-avatar{width:42px;height:42px;border-radius:14px;background:#fff0f5;color:#d982a5;display:grid;place-items:center;font-size:21px;overflow:hidden;flex:none}
+.character-card strong{display:block;font-size:13px;color:#5c4652;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.character-card small{display:block;margin-top:4px;color:#b28e9e;font-size:10px}
+.character-card p{margin:10px 0 0;color:#a58b97;font-size:10px;line-height:1.5;min-height:30px}
+.character-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:8px}
+.character-actions button{border:0;background:none;color:#c28aa2;font-size:10px;padding:4px}
+.create-character{width:100%;margin-top:12px;padding:13px;border:1px dashed #e6a9c1;border-radius:14px;background:#fff8fb;color:#cb7e9e;font-size:13px}
+.home-footnote{text-align:center;padding:19px 10px 8px;color:#c2a4b2;font-size:10px}
+@media(min-width:700px){.companion-home{padding-left:max(18px,calc((100% - 760px)/2));padding-right:max(18px,calc((100% - 760px)/2))}.companion-welcome{padding-top:36px}.companion-welcome h1{font-size:28px}.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style><title>小信</title>
 </head>
 <body>
 <header class="topbar"><div class="brand"><span class="brand-icon">♡</span><span>小信</span></div><button class="round-btn" id="addBtn" aria-label="添加">＋</button></header>
 <main id="app">
-<section class="page active" id="chatsPage"><div class="search">⌕ <span>搜索聊天和联系人</span></div><div id="chatList" class="list"></div></section>
+<section class="page active companion-home" id="chatsPage">
+<div class="companion-welcome"><div class="welcome-kicker">YOUR LITTLE UNIVERSE</div><h1>把日常，慢慢说给我听。</h1><p>这里有专属于你的陪伴，也有你亲手创造的故事。</p></div>
+<div class="featured-wrap"><div class="home-section-heading"><div><small>ONLY FOR YOU</small><h2>你的专属恋人</h2></div><span>♡ 永远置顶</span></div><div id="featuredCompanion" class="featured-companion"></div></div>
+<div class="roster-wrap"><div class="home-section-heading"><div><small>MEET YOUR CHARACTERS</small><h2>我的角色</h2></div><span id="characterCount">0 位角色</span></div><div id="chatList" class="character-grid"></div><button id="createCharacter" class="create-character">＋ 创造一位新角色</button></div>
+<div class="home-footnote">每一段关系，都有独立的聊天与记忆。</div>
+</section>
 <section class="page" id="contactsPage"><div class="section-title">新的朋友</div><div id="contactList" class="list"></div></section>
 <section class="page" id="discoverPage"><div class="discover-card" data-open="moments"><div class="discover-icon">▧</div><div><b>朋友圈</b><small>分享生活中的小美好</small></div><span>›</span></div><div class="discover-card"><div class="discover-icon">⌕</div><div><b>扫一扫</b><small>发现身边的新鲜事</small></div><span>›</span></div><div class="discover-card"><div class="discover-icon">♡</div><div><b>小程序</b><small>更多有趣的小工具</small></div><span>›</span></div><p class="slogan">和小信一起，让生活更美好 ♥</p></section>
 <section class="page" id="mePage"><div class="profile"><div class="avatar big my-avatar" id="myAvatar" role="button" tabindex="0" aria-label="更换头像">♡</div><input id="avatarUpload" type="file" accept="image/*" hidden><div class="profile-info" id="profileInfo" role="button" tabindex="0" aria-label="修改我的名字"><h2><span id="userIdDisplay"></span></h2><p>我的名字 · 点击修改</p></div><span class="profile-arrow">›</span></div><div class="settings"><div class="settings-title">我的空间</div><div data-open="ownMoments">我的朋友圈 <span>›</span></div><div data-open="wallet">我的钱包 <span>›</span></div><div class="settings-title">更多设置</div><div data-open="profile">个人信息 <span>›</span></div><div>聊天设置 <span>›</span></div><div>消息通知 <span>›</span></div><div data-open="about">关于小信 <span>›</span></div></div><p class="slogan">和小信一起，让生活更美好 ♥</p></section>
@@ -246,5 +279,5 @@ button,input,textarea,select{-webkit-tap-highlight-color:transparent}
 <button class="tab" data-page="discover" aria-label="发现"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M18.8 3.8a10.8 10.8 0 1 0 5.4 17.8A10.7 10.7 0 0 1 18.8 3.8Z"/><path d="m21.8 3.5.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z"/></svg><small>发现</small></button>
 <button class="tab" data-page="me" aria-label="我"><svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="8.3" r="4.2"/><path d="M4.2 23c.7-5.1 4.1-7.8 9.8-7.8s9.1 2.7 9.8 7.8H4.2Z"/></svg><small>我</small></button>
 </nav>
-<script src="app.js?v=restore-20261230-3"></script>
+<script src="app.js?v=private-companion-1"></script>
 </body></html>

@@ -1,3 +1,4 @@
+# Keep the legacy main branch as the production site; do not deploy preview branches.
 name: Deploy Xiaoxin to GitHub Pages
 
 on:

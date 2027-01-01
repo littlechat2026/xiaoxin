@@ -17,6 +17,9 @@ const defaults=[
 ];
 let friends=load(storageKey,defaults);
 for(const baseFriend of defaults){if(!friends.some(friend=>friend.id===baseFriend.id))friends.push(baseFriend);}
+// Keep existing local L profiles in sync with the bundled avatar and dedicated theme.
+const lFriend=friends.find(friend=>friend.id==="ai-l");
+if(lFriend){lFriend.avatar="./assets/l-avatar.jpg";lFriend.theme="l";lFriend.icon="L";lFriend.color="l";}
 
 let histories=load(historyKey,{});
 let memories=load(memoryKey,{});

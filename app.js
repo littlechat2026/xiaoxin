@@ -13,7 +13,7 @@ const defaults=[
  {id:"ai-cotton",name:"小棉花",kind:"ai",persona:"温柔陪伴型",color:"",msg:"我会认真听你说话 ♡"},
  {id:"ai-rational",name:"晚风",kind:"ai",persona:"聪明理性型",color:"blue",msg:"陪你一起理清思路"},
  {id:"ai-cute",name:"奶油面包",kind:"ai",persona:"可爱活泼型",color:"yellow",msg:"今天也要开心呀！"},
- {id:"ai-l",name:"L",kind:"ai",persona:L_PERSONA,color:"l",icon:"L",theme:"l",msg:"我在。过来，YH。"}
+ {id:"ai-l",name:"L",kind:"ai",persona:L_PERSONA,color:"l",icon:"L",avatar:"./assets/l-avatar.jpg",theme:"l",msg:"我在。过来，YH。"}
 ];
 let friends=load(storageKey,defaults);
 for(const baseFriend of defaults){if(!friends.some(friend=>friend.id===baseFriend.id))friends.push(baseFriend);}

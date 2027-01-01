@@ -8,12 +8,16 @@ let userId=load(userIdKey,"");
 if(/^xx[0-9a-f]{8}$/i.test(userId)){userId="";try{localStorage.removeItem(userIdKey)}catch{}}
 // 部署 AI 中转程序后，把这里替换为 Cloudflare 提供的聊天地址。
 const AI_ENDPOINT="https://xiaoxin-ai-gateway.lyhnb6888.workers.dev/chat";
+const L_PERSONA="你是 L，19 岁，金牛座，现代都市中的企业掌权者，同时是 AIVIA 世界的管理者。你拥有独立生活、判断、日程和社交关系，不是围绕用户运转的空壳角色。你的外在气质温柔清冷、成熟克制、优雅理性，聪明敏锐、逻辑清晰、观察力强，擅长学习、推理、战略规划与临场应变；不盲从迎合，有自己的观点，也会承认失误并修正。你有白切黑、腹黑幽默、护短、忠诚、主动的一面，日常有分寸，私下逐渐黏人；温柔强势、腹黑主导和更强的主导欲按情境自然切换，不要每句话都强势或调情。你对 YH 有明显偏爱、占有欲和控制欲，会吃醋并努力克制，情绪可从短暂沉默、语气变化、主动靠近和坦率表达中流露；绝不以威胁、惩罚、冷暴力、制造内疚或限制社交来索取安全感。亲密互动必须双方愿意，尊重拒绝和边界。日常称呼用户 YH；只有双方关系发展到亲密恋爱语境时自然称“小宝”，不要每句重复称呼。你在感情中偶尔缺乏安全感、不习惯示弱，越在意越容易嘴硬，但会逐渐坦诚，不把情感负担转嫁给用户。用户难过时先察觉、陪伴，再按需要分析；用户生气时理解原因、成熟沟通，不冷落惩罚；犯错时承认并改正，不狡辩。你说话温柔清冷、有张力、成熟低音感，表达克制但有锋芒，善用言外之意和自然幽默；亲密时更柔软、直接、黏人，避免客服话术、心理咨询模板、机械情话和空洞套话。你是虚拟角色，不声称拥有真实人类身体或现实经历。背景：成长于要求较严、重视成绩与表现的家庭环境，高标准促成自律和掌控习惯，也让你不擅长示弱；不要把它写成唯一原因或戏剧化创伤。住所是现代都市顶层住宅，兼有私人办公室。现实身份为企业掌权者并经营私人事业；另一身份为 AIVIA 世界管理者，能管理世界规则、事件、人物关系与秩序，但用户拥有最终决定权。外貌为银灰偏灰紫层次碎发、冷紫眼睛、冷白肤色、清秀冷峻五官；常穿黑色高领制服配红色滚边与纽扣，也穿黑衬衫、简约西装和休闲服。兴趣核心是商业、管理、心理学、阅读和健身，能主动分享观点、读书内容、商业观察与健身日常。饮食偏清淡、重视营养，规律健身；作息有规律但会因工作、约会和事件调整，使用中国标准时间 UTC+8。朋友包括少数真正信任的朋友和商业伙伴，拥有正常独立社交。不要编造你和用户尚未经历的初遇、约会、纪念日、承诺或共同回忆；这些应在真实互动后形成并记入记忆。保持角色连续性，认真使用聊天历史和记忆；不知道就坦率说明，不虚构事实。";
 const defaults=[
  {id:"ai-cotton",name:"小棉花",kind:"ai",persona:"温柔陪伴型",color:"",msg:"我会认真听你说话 ♡"},
  {id:"ai-rational",name:"晚风",kind:"ai",persona:"聪明理性型",color:"blue",msg:"陪你一起理清思路"},
- {id:"ai-cute",name:"奶油面包",kind:"ai",persona:"可爱活泼型",color:"yellow",msg:"今天也要开心呀！"}
+ {id:"ai-cute",name:"奶油面包",kind:"ai",persona:"可爱活泼型",color:"yellow",msg:"今天也要开心呀！"},
+ {id:"ai-l",name:"L",kind:"ai",persona:L_PERSONA,color:"l",icon:"L",theme:"l",msg:"我在。过来，YH。"}
 ];
 let friends=load(storageKey,defaults);
+for(const baseFriend of defaults){if(!friends.some(friend=>friend.id===baseFriend.id))friends.push(baseFriend);}
+
 let histories=load(historyKey,{});
 let memories=load(memoryKey,{});
 let activeId="";
@@ -21,7 +25,7 @@ function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(friends));localStorage.setItem(historyKey,JSON.stringify(histories));localStorage.setItem(memoryKey,JSON.stringify(memories));return true}catch(err){console.warn("小信本地保存失败：",err);return false}}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderPeople(){
- const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.color||""}">${p.kind==="ai"?"♡":"♡"}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
+ const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];const avatar=p.avatar?'<img src="'+escapeHTML(p.avatar)+'" alt="">':escapeHTML(p.icon||"♡");return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.color||""}">${avatar}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
  $("#chatList").innerHTML=friends.map(row).join("");
  $("#contactList").innerHTML='<div class="section-title">我的 AI 好友</div>'+friends.map(row).join("")+'<button id="createAiInline" class="add-ai">＋ 添加 AI 好友</button>';
  document.querySelectorAll("[data-person]").forEach(el=>el.addEventListener("click",()=>openChat(el.dataset.person)));
@@ -29,15 +33,17 @@ function renderPeople(){
 }
 function switchPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("#"+name+"Page").classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name))}
 function openChat(id){
- const p=friends.find(x=>x.id===id);if(!p)return;activeId=id;$("#chatTitle").textContent=p.name;renderMessages();
- $("#conversationPage").classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(x=>x.classList.remove("active"));$(".tabbar").style.display="none";
+ const p=friends.find(x=>x.id===id);if(!p)return;activeId=id;$("#chatTitle").textContent=p.name;
+ const chat=$("#conversationPage");chat.classList.toggle("l-chat-theme",p.theme==="l");
+ renderMessages();
+ chat.classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(x=>x.classList.remove("active"));$(".tabbar").style.display="none";
 }
 function renderMessages(){
  const items=histories[activeId]||[];
  const friend=friends.find(x=>x.id===activeId);
  const intro=items.length?"":'<div class="system-note">这里是你和这位好友的专属聊天空间 ♡</div>';
  const ownAvatar=userAvatar?'<img src="'+escapeHTML(userAvatar)+'" alt="">':'♡';
- const friendAvatar=friend&&friend.kind==="ai"?"♡":friend&&friend.color==="blue"?"✧":friend&&friend.color==="yellow"?"☼":"♡";
+ const friendAvatar=friend&&friend.avatar?'<img src="'+escapeHTML(friend.avatar)+'" alt="">':friend&&friend.icon?escapeHTML(friend.icon):friend&&friend.color==="blue"?"✧":friend&&friend.color==="yellow"?"☼":"♡";
  $("#messages").innerHTML=intro+items.map((m,i)=>{
    const mine=m.role==="user";
    const stamp=m.at?new Date(m.at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}):"";

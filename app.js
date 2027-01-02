@@ -28,7 +28,7 @@ function load(key,fallback){try{const v=localStorage.getItem(key);return v?JSON.
 function save(){try{localStorage.setItem(storageKey,JSON.stringify(friends));localStorage.setItem(historyKey,JSON.stringify(histories));localStorage.setItem(memoryKey,JSON.stringify(memories));return true}catch(err){console.warn("小信本地保存失败：",err);return false}}
 function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function renderPeople(){
- const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];const avatar=p.avatar?'<img src="'+escapeHTML(p.avatar)+'" alt="">':escapeHTML(p.icon||"♡");return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.color||""}">${avatar}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
+ const row=p=>{const h=histories[p.id]||[];const last=h[h.length-1];const avatar=p.id==="ai-l"?"✧":p.avatar?'<img src="'+escapeHTML(p.avatar)+'" alt="">':escapeHTML(p.icon||"♡");return `<div class="person" data-person="${escapeHTML(p.id)}"><div class="avatar ${p.id==="ai-l"?"l-mark":(p.color||"")}">${avatar}</div><div class="person-main"><b>${escapeHTML(p.name)} <small style="color:#d879a2;font-size:10px">AI</small></b><p>${escapeHTML(last?last.text:p.msg||p.persona)}</p></div><span class="time">AI好友</span></div>`};
  $("#chatList").innerHTML=friends.map(row).join("");
  $("#contactList").innerHTML='<div class="section-title">我的 AI 好友</div>'+friends.map(row).join("")+'<button id="createAiInline" class="add-ai">＋ 添加 AI 好友</button>';
  document.querySelectorAll("[data-person]").forEach(el=>el.addEventListener("click",()=>openChat(el.dataset.person)));
@@ -37,7 +37,7 @@ function renderPeople(){
 function switchPage(name){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$("#"+name+"Page").classList.add("active");document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("active",t.dataset.page===name))}
 function openChat(id){
  const p=friends.find(x=>x.id===id);if(!p)return;activeId=id;$("#chatTitle").textContent=p.name;
- const chat=$("#conversationPage");chat.classList.toggle("l-chat-theme",p.theme==="l");
+ const chat=$("#conversationPage");chat.classList.remove("l-chat-theme");
  renderMessages();
  chat.classList.add("active");document.querySelectorAll(".page:not(#conversationPage)").forEach(x=>x.classList.remove("active"));$(".tabbar").style.display="none";
 }
@@ -46,12 +46,12 @@ function renderMessages(){
  const friend=friends.find(x=>x.id===activeId);
  const intro=items.length?"":'<div class="system-note">这里是你和这位好友的专属聊天空间 ♡</div>';
  const ownAvatar=userAvatar?'<img src="'+escapeHTML(userAvatar)+'" alt="">':'♡';
- const friendAvatar=friend&&friend.avatar?'<img src="'+escapeHTML(friend.avatar)+'" alt="">':friend&&friend.icon?escapeHTML(friend.icon):friend&&friend.color==="blue"?"✧":friend&&friend.color==="yellow"?"☼":"♡";
+ const friendAvatar=friend&&friend.id==="ai-l"?"✧":friend&&friend.avatar?'<img src="'+escapeHTML(friend.avatar)+'" alt="">':friend&&friend.icon?escapeHTML(friend.icon):friend&&friend.color==="blue"?"✧":friend&&friend.color==="yellow"?"☼":"♡";
  $("#messages").innerHTML=intro+items.map((m,i)=>{
    const mine=m.role==="user";
    const stamp=m.at?new Date(m.at).toLocaleTimeString("zh-CN",{hour:"2-digit",minute:"2-digit"}):"";
    return '<div class="message-row '+(mine?"mine":"theirs")+'">'+
-     '<div class="message-avatar '+(mine?"my-message-avatar":"friend-message-avatar")+'">'+(mine?ownAvatar:friendAvatar)+'</div>'+
+     '<div class="message-avatar '+(mine?"my-message-avatar":"friend-message-avatar")+(friend&&friend.id==="ai-l"&&!mine?" l-mark":"")+'">'+(mine?ownAvatar:friendAvatar)+'</div>'+
      '<div class="message-content"><div class="bubble '+(mine?"mine":"")+'">'+escapeHTML(m.text)+'</div><time>'+stamp+'</time></div></div>';
  }).join("");
  $("#messages").scrollTop=$("#messages").scrollHeight;

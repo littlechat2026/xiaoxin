@@ -259,3 +259,14 @@ button,input,textarea,select{-webkit-tap-highlight-color:transparent}
   background:#70518f !important;
   color:#fff !important;
 }
+
+
+/* L 使用与其他 AI 一致的基础头像配色，仅以居中四角星菱形作识别 */
+#chatList .avatar.l-mark,
+#contactList .avatar.l-mark,
+.message-avatar.l-mark{
+  display:grid;
+  place-items:center;
+  background:#ffe5ef;
+  color:#dc83a5;
+}

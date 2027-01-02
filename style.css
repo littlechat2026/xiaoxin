@@ -222,3 +222,40 @@ button,input,textarea,select{-webkit-tap-highlight-color:transparent}
 }
 #aboutPage .about-credit strong{margin-left:8px;color:#d879a2;font-size:16px;letter-spacing:.8px;}
 #aboutPage .about-card>small{display:block;padding-left:22px;color:#b49aa7;font-size:11px;line-height:1.9;text-align:left;}
+
+
+/* L 专属聊天界面统一冷黑紫配色：覆盖顶部栏、消息区与输入栏 */
+#conversationPage.l-chat-theme{
+  background:#111018 !important;
+  color:#eeeaf5;
+}
+#conversationPage.l-chat-theme .chat-head,
+#conversationPage.l-chat-theme .messages,
+#conversationPage.l-chat-theme .composer{
+  background:#111018 !important;
+}
+#conversationPage.l-chat-theme .chat-head{
+  border-bottom:1px solid #30283b !important;
+  color:#eeeaf5 !important;
+}
+#conversationPage.l-chat-theme .messages{
+  background:#111018 !important;
+}
+#conversationPage.l-chat-theme .composer{
+  border-top:1px solid #30283b !important;
+  box-shadow:none !important;
+}
+#conversationPage.l-chat-theme .chat-head #memoryBtn{
+  background:#211b2c !important;
+  border-color:#514064 !important;
+  color:#cbb1ed !important;
+}
+#conversationPage.l-chat-theme .composer input{
+  background:#211d29 !important;
+  border-color:#51465d !important;
+  color:#f2edf7 !important;
+}
+#conversationPage.l-chat-theme .composer button{
+  background:#70518f !important;
+  color:#fff !important;
+}
